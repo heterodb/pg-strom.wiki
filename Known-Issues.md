@@ -1,6 +1,4 @@
-## Known Issues
-
-This page introduces known issues.
+This page introduces known issues of PG-Strom.
 
 ### Calculation errors in floating-point number
 PG-Strom handles calculations in asynchronous manner. It means nobody can guarantee order of calculations, and it may lead different results in calculation of floating-point number from the ones by vanilla PostgreSQL due to the nature of floating-point numbers.
