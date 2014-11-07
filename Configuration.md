@@ -1,3 +1,3 @@
-# GUC Parameters
+## GUC Parameters
 
-# Sizing Guidline
+## Sizing Guidline
