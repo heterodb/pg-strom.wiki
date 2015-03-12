@@ -1,5 +1,5 @@
 Better insallation coming soon, this worked as of 2015/03/12 (you may need to add /usr/local/pgsql/bin to your path for pg_config/pg_ctl to work):
-
+```
 apt-get install -y libreadline-dev bison flex
 git clone https://github.com/pg-strom/devel.git pg-strom
 git clone https://github.com/kaigai/sepgsql.git
@@ -41,3 +41,4 @@ SELECT COUNT(*) FROM rtbl WHERE sqrt((x-256)^2 + (y-128)^2) < 40;
 set pg_strom.enabled = on;
 SELECT COUNT(*) FROM rtbl WHERE sqrt((x-256)^2 + (y-128)^2) < 40;
 #to see it is working / the time difference.
+```
