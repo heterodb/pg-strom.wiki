@@ -2,7 +2,8 @@
 
 ## v1.0 - (target: Apr-2016)
 * Based on PostgreSQL v9.5
-* Dynamic Parallelism Adoption
+* Dynamic Parallelism Adoption (done)
+* CPU Fallback of GpuJoin
 * LIKE operator support
 * Official Documentation
 * Regression Tests
