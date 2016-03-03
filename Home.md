@@ -4,6 +4,7 @@
 * Based on PostgreSQL v9.5
 * Dynamic Parallelism Adoption (done)
 * CPU Fallback of GpuJoin
+* GpuSort reworks
 * LIKE operator support
 * Official Documentation
 * Regression Tests
@@ -12,7 +13,7 @@
 ## v1.1 - (target: Jul-2016)
 * Device memory management with cuIpcGetMemHandle (more concurrency)
 * Improvement around optimizer stuff
-* COALESCE, GREATEST, LEAST operators
+* COALESCE, GREATEST, LEAST operators (done)
 * ArrayRef operators
 
 ## v2.0 - (target: Apr-2017)
