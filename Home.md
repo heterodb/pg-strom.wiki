@@ -1,12 +1,12 @@
 # Development Roadmap
 
-## v1.0 - (target: Apr-2016)
+## v1.0 - (target: Apr-2016==>May-2016)
 * Based on PostgreSQL v9.5
 * Dynamic Parallelism Adoption (done)
-* CPU Fallback of GpuJoin
+* CPU Fallback of GpuJoin (done)
 * GpuSort reworks
 * LIKE operator support
-* Official Documentation
+* Official Documentation (almost done)
 * Regression Tests
 * RPM Package
 
