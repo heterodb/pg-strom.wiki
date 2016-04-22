@@ -10,11 +10,12 @@
 * Regression Tests
 * RPM Package
 
-## v1.1 - (target: Jul-2016)
+## v1.1 - (target: Jul-2016==>Aug-2016)
 * Device memory management with cuIpcGetMemHandle (more concurrency)
 * Improvement around optimizer stuff
 * COALESCE, GREATEST, LEAST operators (done)
-* ArrayRef operators
+* ArrayRef/ScalarArrayOp operators
+* PL/CUDA support and Matrix/Vector data type
 
 ## v2.0 - (target: Apr-2017)
 * Based on PostgreSQL v9.6
