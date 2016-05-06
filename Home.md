@@ -5,7 +5,7 @@
 * Dynamic Parallelism Adoption (done)
 * CPU Fallback of GpuJoin (done)
 * GpuSort reworks
-* LIKE operator support
+* LIKE operator support (done)
 * Official Documentation (almost done)
 * Regression Tests
 * RPM Package
@@ -14,7 +14,7 @@
 * Device memory management with cuIpcGetMemHandle (more concurrency)
 * Improvement around optimizer stuff
 * COALESCE, GREATEST, LEAST operators (done)
-* ArrayRef/ScalarArrayOp operators
+* ScalarArrayOp operators (done)
 * PL/CUDA support and Matrix/Vector data type
 
 ## v2.0 - (target: Apr-2017)
