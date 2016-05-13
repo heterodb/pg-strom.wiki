@@ -4,7 +4,7 @@
 * Based on PostgreSQL v9.5
 * Dynamic Parallelism Adoption (done)
 * CPU Fallback of GpuJoin (done)
-* GpuSort reworks
+* GpuSort reworks (done)
 * LIKE operator support (done)
 * Official Documentation (almost done)
 * Regression Tests
