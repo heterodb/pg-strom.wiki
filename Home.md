@@ -8,7 +8,7 @@
 * LIKE operator support (done)
 * Official Documentation (almost done)
 * Regression Tests
-* RPM Package
+* RPM Package (done)
 
 ## v1.1 - (target: Jul-2016==>Aug-2016)
 * Device memory management with cuIpcGetMemHandle (more concurrency)
