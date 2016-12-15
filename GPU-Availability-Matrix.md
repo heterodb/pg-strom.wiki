@@ -1,3 +1,5 @@
+***Notice***: This matrix does not guarantee you can run PG-Strom on the device as expected. A limited number of GPU models are actually tested by the PG-Strom development team, however, most of availability information is based on the specification. Please use this matrix with your own responsibility.
+
 ## Pascal Generation
 |GPU Model|Tested|PG-Strom v1|NVMe-Strom|CC|# of cores|RAM|Memory Band|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -18,8 +20,8 @@
 ## Maxwell Generation
 |GPU Model|Tested|PG-Strom v1|NVMe-Strom|CC|# of cores|RAM|Memory Band|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-|Tesla M60   |No|OK|OK|5.2|2048|8GB|160GB/s|
-|Tesla M40   |***Yes***|OK|OK|5.2|3072|12GB|288GB/s|
+|Tesla M60   |No|OK|Yes|5.2|2048|8GB|160GB/s|
+|Tesla M40   |***Yes***|OK|Yes|5.2|3072|12GB|288GB/s|
 |Tesla M10   |No|unrecommended|No|5.0|640|8GB|83GB/s|
 |Tesla M4    |No|unrecommended|No|5.2|1024|4GB|88GB/s|
 |Quadro M6000|No|OK|No|5.2|3072|24GB|317GB/s|
@@ -43,7 +45,7 @@
 ## Kepler Generation
 |GPU Model|Tested|PG-Strom v1|NVMe-Strom|CC|# of cores|RAM|Memory Band|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-|Tesla K80|No|OK|OK|3.7|2496|12GB|240GB/s|
+|Tesla K80|No|OK|Yes|3.7|2496|12GB|240GB/s|
 |Tesla K40|No|OK|No|3.5|2880|12GB|288GB/s|
 |Tesla K20x|No|OK|No|3.5|2688|6GB|250GB/s|
 |Tesla K20|***Yes***|OK|No|3.5|2496|5GB|208GB/s|
