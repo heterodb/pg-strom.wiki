@@ -46,7 +46,7 @@
 |GPU Model|Tested|PG-Strom v1|NVMe-Strom|CC|# of cores|RAM|Memory Band|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |Tesla K80|No|OK|Yes|3.7|2496|12GB|240GB/s|
-|Tesla K40|No|OK|No|3.5|2880|12GB|288GB/s|
+|Tesla K40|No|OK|Yes|3.5|2880|12GB|288GB/s|
 |Tesla K20x|No|OK|No|3.5|2688|6GB|250GB/s|
 |Tesla K20|***Yes***|OK|No|3.5|2496|5GB|208GB/s|
 |Tesla K10|No|Not work|No|3.0|1536|4GB|160GB/s|
