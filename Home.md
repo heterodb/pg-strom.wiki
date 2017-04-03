@@ -1,19 +1,20 @@
 # Development Roadmap
 
 ## For PostgreSQL Core
-* Pass-down Limit clause on ForeignScan/CustomScan (patch submitted)
-* Callbacks to reclaim statistics of background-worker on DSM (patch submitted)
+* Pass-down Limit clause on ForeignScan/CustomScan (returned with feedback; v10)
+* Callbacks to reclaim statistics of background-worker on DSM (v10 accepted)
 * Long varlena support (works in progress)
 * Matrix data type support
 * Callbacks when all_visible is set/clear
 
 ## v3.0 - (target: ????)
 * Based on PostgreSQL v10
-    * GpuSort revival only when LIMIT clause is given
     * In-memory columnar cache
 * GpuPreAgg + GpuJoin + GpuScan by mono-kernel
 * PCI-E topology consideration on SSD-to-GPU P2P DMA
 * Long varlena based Matrix support (PL/CUDA)
+* Fully utilization of unified device memory on Pascal model.
+    * Minimum requirement shall be pulled up to CC6.0 or later.
 
 ## v2.0 - (target: 2Q~3Q/2017)
 * CUDA Infrastructure Renew
@@ -27,7 +28,7 @@
 * Based on PostgreSQL v9.6
     * CPU+GPU Hybrid Parallelism (done)
     * Support of the new planner structure (done)
-* SSD-to-GPU Direct translation
+* SSD-to-GPU Direct Block Loading (done)
 * BRIN index support on GpuScan
 * Incremental improvement around optimizer stuff
 * ...and others
