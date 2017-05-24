@@ -5,17 +5,26 @@
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |Tesla P100  |No|OK|Yes|6.0|3584|16GB|732GB/s|
 |Tesla P100  |No|OK|Yes|6.0|3584|12GB|549GB/s|
-|Tesla P40   |No|OK|Yes|6.1|3840|24GB|346GB/s|
-|Tesla P4    |No|OK|?|6.1|2560|8GB|192GB/s|
+|Tesla P40   |***Yes***|OK|Yes|6.1|3840|24GB|346GB/s|
+|Tesla P4    |No|OK|No|6.1|2560|8GB|192GB/s|
+|Quadro GP100|No|OK|No|6.0|3584|16GB|717GB/s|
 |Quadro P6000|No|OK|No|6.1|3840|24GB|433GB/s|
 |Quadro P5000|No|OK|No|6.1|2560|16GB|288GB/s|
+|Quadro P4000|No|OK|No|6.1|1792|8GB|243GB/s|
+|Quadro P2000|No|unrecommended|No|6.1|1024|5GB|140GB/s|
+|Quadro P1000|No|unrecommended|No|6.1|640|4GB|140GB/s|
+|Quadro P600 |No|unrecommended|No|6.1|384|2GB|64GB/s|
+|Quadro P400 |No|unrecommended|No|6.1|256|2GB|32GB/s|
 |Titan X     |No|OK|No|6.1|3584|12GB|480GB/s|
+|GTX 1080 Ti |***Yes***|OK|No|6.1|3584|11GB|484GB/s|
 |GTX 1080    |***Yes***|OK|No|6.1|2560|8GB|320GB/s|
 |GTX 1070    |No|OK|No|6.1|1920|8GB|256GB/s|
 |GTX 1060    |No|unrecommended|No|6.1|1280|6GB|192GB/s|
 |GTX 1060    |No|unrecommended|No|6.1|1152|3GB|192GB/s|
 |GTX 1050 Ti |No|unrecommended|No|6.1|768|4GB|112GB/s|
 |GTX 1050    |No|unrecommended|No|6.1|640|2GB|112GB/s|
+|GTX 1030    |No|unrecommended|No|6.1|384|2GB|48GB/s|
+
 
 ## Maxwell Generation
 |GPU Model|Tested|PG-Strom v1|NVMe-Strom|CC|# of cores|RAM|Memory Band|
