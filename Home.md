@@ -10,26 +10,26 @@
 ## v3.0 - (target: ????)
 * Based on PostgreSQL v10
     * In-memory columnar cache
-* GpuPreAgg + GpuJoin + GpuScan by mono-kernel
 * PCI-E topology consideration on SSD-to-GPU P2P DMA
-* Long varlena based Matrix support (PL/CUDA)
 * Fully utilization of unified device memory on Pascal model.
     * Minimum requirement shall be pulled up to CC6.0 or later.
 
 ## v2.0 - (target: 2Q~3Q/2017)
 * CUDA Infrastructure Renew
     * CUDA/GPU Management Server using BGworker (done)
+        * Even handler with multi-threading
     * Portable Pointer on dynamic shared memory segment (done)
     * Update of GpuScan (done)
     * Update of GpuJoin (done)
     * Update of GpuPreAgg (done)
-    * Update of GpuSort; only valuable when LIMIT is used together (postponed)
-        * Needs PostgreSQL v10 infrastructure
 * Based on PostgreSQL v9.6
     * CPU+GPU Hybrid Parallelism (done)
     * Support of the new planner structure (done)
 * SSD-to-GPU Direct Block Loading (done)
 * BRIN index support on GpuScan
+* GpuPreAgg + GpuJoin + GpuScan by mono-kernel
+* Utilization of demand paging of GPU device memory
+* FDW of persistent GPU device memory
 * Incremental improvement around optimizer stuff
 * ...and others
 
