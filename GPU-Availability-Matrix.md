@@ -44,7 +44,7 @@
 |GTX Titan X|No|OK|No|5.2|3072|12GB|336.5GB/s|
 |GTX 980 Ti|No|OK|No|5.2|2816|6GB|336.5GB/s|
 |GTX 980|***Yes***|OK|No|5.2|2048|4GB|224GB/s|
-|GTX 970|No|OK|No|5.2|1664|4GB|224GB/s|
+|GTX 970|***Yes***|OK|No|5.2|1664|4GB|224GB/s|
 |GTX 960(OEM)|No|unrecommended|No|5.2|1280|3GB|120GB/s|
 |GTX 960|No|unrecommended|No|5.2|1024|2GB|112GB/s|
 |GTX 950(OEM)|No|unrecommended|No|5.2|1024|2GB|80GB/s|
