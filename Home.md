@@ -49,7 +49,7 @@
 * ScalarArrayOp operators (done)
 * PL/CUDA support and Matrix/Vector data type (done)
 
-# Features we will not develop :-)
+## Features we will not develop :-)
 * OpenCL support
     * Former version of PG-Strom once tried to use OpenCL as an infrastructure of GPU devices. However, software quality of device driver by some vendors is not sufficient. It was hard to maintain kernel code that is workable on multiple vendors/devices, even though people expect application will work any GPU devices.
     * Time lag of edge features getting available, like dynamic parallelism, unified virtual memory and so on.
