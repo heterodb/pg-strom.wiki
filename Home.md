@@ -1,37 +1,39 @@
 # Development Roadmap
 
-## For PostgreSQL Core
-* Pass-down Limit clause on ForeignScan/CustomScan (returned with feedback; v10)
-* Callbacks to reclaim statistics of background-worker on DSM (v10 accepted)
-* Long varlena support (works in progress)
-* Matrix data type support
-* Callbacks when all_visible is set/clear
+## v2.0 - (target: End of Mar-2018)
 
-## v3.0 - (target: ????)
-* Based on PostgreSQL v10
-    * In-memory columnar cache
-* PCI-E topology consideration on SSD-to-GPU P2P DMA
-* Fully utilization of unified device memory on Pascal model.
-    * Minimum requirement shall be pulled up to CC6.0 or later.
-
-## v2.0 - (target: 2Q~3Q/2017)
-* CUDA Infrastructure Renew
-    * CUDA/GPU Management Server using BGworker (done)
-        * Even handler with multi-threading
-    * Portable Pointer on dynamic shared memory segment (done)
+* In-memory Columnar Cache
+    * It allows to cache PostgreSQL blocks on memory with conversion to columnar-format; for reduction of data transfer to GPU device, and for optimization of memory bus of GPU devices.
+* BRIN index support on GpuScan
+* Test cases
+* RPM towards PGDG community package
+* Documentation update
+* CUDA Infrastructure Renew (done)
+    * New GpuContext infrastructure (done)
+        * Use of sync methods + worker threads, instead of CUDA async methods. It makes error handling and retry cases much simpler, and also make resource consumption under the control.
     * Update of GpuScan (done)
     * Update of GpuJoin (done)
     * Update of GpuPreAgg (done)
-* Based on PostgreSQL v9.6
+* Based on PostgreSQL v9.6 (done)
     * CPU+GPU Hybrid Parallelism (done)
     * Support of the new planner structure (done)
-* SSD-to-GPU Direct Block Loading (done)
-* BRIN index support on GpuScan
-* GpuPreAgg + GpuJoin + GpuScan by mono-kernel
-* Utilization of demand paging of GPU device memory
-* FDW of persistent GPU device memory
-* Incremental improvement around optimizer stuff
-* ...and others
+* Support of PostgreSQL v10 (done)
+* SSD-to-GPU Direct SQL Execution (done)
+    * Cooperation with nvme-strom kernel module enables P2P DMA of SSD blocks to GPU RAM, then PG-Strom runs SQL workloads on GPU as usual. It pulls out almost wired performance of NVMe-SSD
+* GpuPreAgg + GpuJoin + GpuScan combined kernel (done)
+* Utilization of demand paging on GPU device memory (done)
+    * Minimum required CC raised to 6.0 (Pascal) from 3.5
+* FDW of persistent GPU device memory (done)
+* Incremental improvements
+
+## v3.0 - (tentative target: Early 2019)
+* Support of PostgreSQL v11
+* Basic PostGIS support
+* OnSSD row2column conversion
+* Automatic PCIe topology optimization
+* Incremental improvement
+    * Usability, Quality, Performance, ...
+* ...and any ideas?
 
 ## v1.0 - (Oct-2016; Released)
 * Based on PostgreSQL v9.5
