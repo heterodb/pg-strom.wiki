@@ -57,5 +57,5 @@
 * Scale-out parallel
     * PG-Strom is designed to an extension of PostgreSQL, so it allows cooperation with other solutions; including scale-out parallel query execution, like CitusDB. So, we don't develop scale-out solution by ourself.
 * Other RDBMS support
-    * Any RDBMS will be eventually migrated into PostgreSQL. :-)
+    * Any RDBMS will be eventually replaced by PostgreSQL. :-)
     * Theoretically, it is possible to implement equivalent features for Oracle, MySQL, SQL Server, and so on. However, PG-Strom's internal structure and interface to interact with core RDBMS fully depend on PostgreSQL internals. Probably, it is hard to maintain the code.
