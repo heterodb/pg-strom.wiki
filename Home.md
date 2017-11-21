@@ -2,6 +2,7 @@
 
 ## v2.0 - (target: End of Mar-2018)
 
+* Planned feature freeze Mid of Jan-2018.
 * In-memory Columnar Cache
     * It allows to cache PostgreSQL blocks on memory with conversion to columnar-format; for reduction of data transfer to GPU device, and for optimization of memory bus of GPU devices.
 * BRIN index support on GpuScan
@@ -48,6 +49,12 @@
 * ScalarArrayOp operators (done)
 * PL/CUDA support and Matrix/Vector data type (done)
 
-# How to contribute
-
-* Under construction
+# Features we will not develop :-)
+* OpenCL support
+    * Former version of PG-Strom once tried to use OpenCL as an infrastructure of GPU devices. However, software quality of device driver by some vendors is not sufficient. It was hard to maintain kernel code that is workable on multiple vendors/devices, even though people expect application will work any GPU devices.
+    * Time lag of edge features getting available, like dynamic parallelism, unified virtual memory and so on.
+* Scale-out parallel
+    * PG-Strom is designed to an extension of PostgreSQL, so it allows cooperation with other solutions; including scale-out parallel query execution, like CitusDB. So, we don't develop scale-out solution by ourself.
+* Other RDBMS support
+    * Any RDBMS will be eventually migrated into PostgreSQL. :-)
+    * Theoretically, it is possible to implement equivalent features for Oracle, MySQL, SQL Server, and so on. However, PG-Strom's internal structure and interface to interact with core RDBMS fully depend on PostgreSQL internals. Probably, it is hard to maintain the code.
