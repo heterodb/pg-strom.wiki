@@ -1,4 +1,8 @@
-# v2.0 - (target: End of Mar-2018)
+# Summary
+This note introduces the brief features list and schedule that PG-Strom development team plans to implement in the near future.
+
+# Description
+## v2.0 - (target: End of Mar-2018)
 
 * Planned feature freeze Mid of Jan-2018.
 * In-memory Columnar Cache (done)
@@ -24,7 +28,7 @@
 * FDW of persistent GPU device memory (done)
 * Incremental improvements
 
-# Post-v2.0 Features
+## Post-v2.0 Features (Since Apr-2018)
 * BRIN Index support
 * Support of PostgreSQL v11
     * Hash-Partitioning
@@ -39,7 +43,7 @@
     * Usability, Quality, Performance, ...
 * ...and any ideas?
 
-# Features we will not develop :-)
+## Rejected Features
 * OpenCL support
     * Former version of PG-Strom once tried to use OpenCL as an infrastructure of GPU devices. However, software quality of device driver by some vendors is not sufficient. It was hard to maintain kernel code that is workable on multiple vendors/devices, even though people expect application will work any GPU devices.
     * Time lag of edge features getting available, like dynamic parallelism, unified virtual memory and so on.
@@ -49,3 +53,7 @@
 * Other RDBMS support
     * Any RDBMS will be eventually replaced by PostgreSQL. :-)
     * Theoretically, it is possible to implement equivalent features for Oracle, MySQL, SQL Server, and so on. However, PG-Strom's internal structure and interface to interact with core RDBMS fully depend on PostgreSQL internals. Probably, it is hard to maintain the code.
+
+# Metadata
+- Author: KaiGai Kohei <kaigai@heterodb.com>, tw:@kkaigai
+- Update Date: 18-Jan-2018
