@@ -21,25 +21,23 @@ To keep the notes valuable, please follow the style guideline below when you wri
 ### structure of the chapter
 
 Any notes must contain the following chapter; titled with ```#``` tag.
-- Summary
-    - **Summary** section introduces what is the purpose of this note in short, and overview of the solution.
+- **Summary** section introduces what is the purpose of this note in short, and overview of the solution.
     - It should be, in general, less than 200 words for fast reading.
-    - example:
-    > This note introduces how to turn on/off PG-Strom features for trouble-shooting. It is controlled with the ```pg_strom.enabled``` GUC parameter.
 
-- Description
-    - **Description** section is the main part of the notes.
+- **Description** section is the main part of the notes.
+    - It should describe the topic in detail, but reasonably short, because the target of this wikipage is developer/administrator; not a beginner's tutorial.
+    - It can have multiple sub-sections according to the characteristics of the topic.
 
-- Metadata
-    - **Metadata** contains the following information
-    - **Author**:
-    - **Initial Date**:
-    - **References**:
+- **Metadata** contains the following information about note itself.
+    - **Author**: name, organization (optional), and contact (either of e-mail, or SNS account).
+    - **Initial Date**: date of the initial release.
+    - **Update Date**: data of the major update (optional); no need to track every updates by hand.
+    - **References**: link to other notes or website. Pay attention the link should be persistent as long as possible.
+    - **Version**: Software version which is the target of this note.
 
-- Prerequisites
-- Symptom
-- Solution
-- Background
+Notes can optionally have the following chapter; titled with ```#``` tag.
 
-
-
+- **Prerequisites** chapter describes software/hardware prerequisites, if contents of the note are valid only under a particular configuration/environment/use cases.
+- **Symptom** chapter describes what user can observe when description of the note will help. Please don't forget it should be described from the standpoint of users when they still don't reach the root cause on troubles.
+- **Solution** chapter describes the solution or workaround to the problem. 
+- **Background** chapter describes the background technology if it is not a common sense for database developers/administrators. Pay attention we don't intend the notes are beginner's tutorial, so introduction of the background technology should be simple enough to understand the problems/solutions.
