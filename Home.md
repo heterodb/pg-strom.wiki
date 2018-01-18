@@ -33,7 +33,8 @@ Any notes must contain the following chapter; titled with ```#``` tag.
     - **Initial Date**: date of the initial release.
     - **Update Date**: data of the major update (optional); no need to track every updates by hand.
     - **References**: link to other notes or website. Pay attention the link should be persistent as long as possible.
-    - **Version**: Software version which is the target of this note.
+    - **Software Version**: Software version which is the target of this note.
+        - Please don't use _verXX.X or later_ manner because it is not easy task to update the documentation according to the software update.
 
 Notes can optionally have the following chapter; titled with ```#``` tag.
 
