@@ -134,7 +134,7 @@ INSERT 0 1
 (1 row)
 ```
 
-# Metadate
+# Metadata
 - Author: KaiGai Kohei <kaigai@heterodb.com>
 - Initial Date: 18-Jan-2018
 - Software version: PG-Strom v2.0
