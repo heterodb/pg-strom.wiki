@@ -46,16 +46,8 @@ CREATE TYPE
 =# CREATE TYPE comp_r AS (c int, b text, z float);
 CREATE TYPE
 ```
+Definition of the PL/CUDA function below receives an ```comp_b``` type argument, then extracts the field ```c```, ```b```, and ```z``` and returns them as ```comp_r``` type object.
 
-以下のPL/CUDA関数の定義は、```comp_b```型の引数を受け取り、その中からフィールド```c```、```b```、および```z```を抽出し、```comp_r```型のオブジェクトとして返却するというものである。
-
-最初の ```deform_kern_heaptuple()``` で引数として与えられた```comp_b```複合型を展開している。これにより、```comp_b```複合型の各フィールドへアクセス可能となる。しかしこの段階ではまだ、二番目のフィールドである```comp_a```複合型は展開されていない。
-
-次に、```comp_b```複合型の型定義情報を用いて```comp_a```複合型の型OIDを取得し、これを用いて```comp_a```複合型の型定義情報を取得する。
-同様に```deform_kern_heaptuple()```を使用して```comp_a```複合型を展開するが、この場合、```comp_a```複合型の格納されている位置によってはアライメントが問題となる場合がある。
-PL/CUDA関数の各引数は常に64bit境界にアラインされているが、複合型の内部に包含されている別の複合型データに関してはアライメントの保証がない。GPUのmisaligned access errorを避けるためには、一旦アライメントが保証された別のバッファにコピーする必要がある。
-
-最後に、抽出すべきデータを values[] / isnull[] 配列のペアに格納し、```form_kern_composite_type()```によって複合型の可変長データを作成している。
 ```
 CREATE OR REPLACE FUNCTION comp_test(comp_b)
 RETURNS comp_r
@@ -119,8 +111,17 @@ retval->isnull = false;
 #plcuda_end
 $$ LANGUAGE 'plcuda';
 ```
+The first ```deform_kern_heaptuple()``` extracts the ```comp_b``` composite type which is supplied as the argument.
+It allows to access each field of the ```comp_b``` type, however, the second field which is ```comp_a``` composite type is not extracted yet.
 
-実行結果は以下の通り。
+Next, it pulls out OID of the ```comp_a``` composite type from the type definition information of ```comp_b```, to lookup type definition information of the ```comp_a```. It assumes developer knows the second field of ```comp_b``` is also composite type.
+
+In a similar way, it extracts ```comp_a``` composite type using ```deform_kern_heaptuple()```, however, what we have to pay attention here is alignment of the ```comp_a``` composite type datum.
+Even though PL/CUDA ensures to align its arguments on the 64bit boundary, here is no guarantee of data alignment for the embedded composite type within other composite type. You once need to copy the sub-field onto another buffer that is appropriately aligned to avoid _misaligned access error_ on GPU.
+
+Last, it stores the values to be extracted onto the pair of values[] / isnull[] array, then build a varlena datum of the composite type using ```form_kern_composite_type()```.
+
+Below is the execution result. PL/CUDA function successfully extract the fields capsuled within composite types.
 ```
 =# CREATE TABLE comp_test (id int, val comp_b);
 CREATE TABLE
