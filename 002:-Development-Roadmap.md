@@ -1,11 +1,8 @@
-# Development Roadmap
-
-## v2.0 - (target: End of Mar-2018)
+# v2.0 - (target: End of Mar-2018)
 
 * Planned feature freeze Mid of Jan-2018.
-* In-memory Columnar Cache
+* In-memory Columnar Cache (done)
     * It allows to cache PostgreSQL blocks on memory with conversion to columnar-format; for reduction of data transfer to GPU device, and for optimization of memory bus of GPU devices.
-* BRIN index support on GpuScan
 * Test cases
 * RPM towards PGDG community package
 * Documentation update
@@ -27,11 +24,15 @@
 * FDW of persistent GPU device memory (done)
 * Incremental improvements
 
-## v3.0 - (tentative target: Early 2019)
+# Post-v2.0 Features
+* BRIN Index support
 * Support of PostgreSQL v11
 * Basic PostGIS support
+* NVMe-over-Fabric support
+* Edge-query execution with external PCIe I/O box
 * OnSSD row2column conversion
 * Automatic PCIe topology optimization
+* cuPy data format support at gstore_fdw
 * Incremental improvement
     * Usability, Quality, Performance, ...
 * ...and any ideas?
@@ -49,7 +50,7 @@
 * ScalarArrayOp operators (done)
 * PL/CUDA support and Matrix/Vector data type (done)
 
-## Features we will not develop :-)
+# Features we will not develop :-)
 * OpenCL support
     * Former version of PG-Strom once tried to use OpenCL as an infrastructure of GPU devices. However, software quality of device driver by some vendors is not sufficient. It was hard to maintain kernel code that is workable on multiple vendors/devices, even though people expect application will work any GPU devices.
     * Time lag of edge features getting available, like dynamic parallelism, unified virtual memory and so on.
