@@ -27,6 +27,8 @@
 # Post-v2.0 Features
 * BRIN Index support
 * Support of PostgreSQL v11
+    * Hash-Partitioning
+    * Parallel Append
 * Basic PostGIS support
 * NVMe-over-Fabric support
 * Edge-query execution with external PCIe I/O box
@@ -36,19 +38,6 @@
 * Incremental improvement
     * Usability, Quality, Performance, ...
 * ...and any ideas?
-
-## v1.0 - (Oct-2016; Released)
-* Based on PostgreSQL v9.5
-* Dynamic Parallelism Adoption (done)
-* CPU Fallback of GpuJoin (done)
-* GpuSort reworks (done)
-* LIKE operator support (done)
-* Official Documentation (done)
-* Regression Tests (postpone)
-* RPM Package (done)
-* COALESCE, GREATEST, LEAST operators (done)
-* ScalarArrayOp operators (done)
-* PL/CUDA support and Matrix/Vector data type (done)
 
 # Features we will not develop :-)
 * OpenCL support
