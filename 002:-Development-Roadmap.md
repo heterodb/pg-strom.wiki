@@ -48,7 +48,10 @@ This note introduces the brief features list and schedule that PG-Strom developm
     * gstore_fdw already supports to export its device memory for third party applications. This enhancement intends to exchange data frames among deep-learning framework implemented with Python.
 * gstore_fdw as source of GpuScan/GpuJoin/GpuPreAgg
     * even though it has limited capacity, can offer the fastest storage for GPU computing.
-* Streaming data support at gstore_fdw
+* Deployment on Cloud environment
+    * Likely, integration with CitusDB is needed for scaling-out.
+    * Storage based on columnar-cache, or NVMe-over-Fabric if available.
+    * Pre-configured virtual-machine images.
 * GPU device function with returns varlena type
     * An infrastructure feature to off-load SQL functions with returns variable-length datum.
 * Fully utilization of managed device memory
