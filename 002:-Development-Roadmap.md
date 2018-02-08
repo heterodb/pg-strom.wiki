@@ -30,20 +30,34 @@ This note introduces the brief features list and schedule that PG-Strom developm
 
 ## Post-v2.0 Features (Since Apr-2018)
 * BRIN Index support
-* Support of PostgreSQL v11
-    * Hash-Partitioning
-    * Parallel Append
+    * An improvement for time-series analytics
+* PostgreSQL v11 support
+    * Enhancement towards multi-GPUs platform
+    * Edge-query execution with external PCIe I/O box
+    * Automatic PCIe topology optimization
+    * The upcoming PostgreSQL v11 shall have hash-partitioning and parallel-append. These are the key features to support multiple GPUs platform, because prior CPU parallel execution does not run background workers on multiple tables in parallel. Thus, we could not use multiple NVMe-SSDs on behalf of tablespace, and it also means we can (usually) activate only one GPU device which is closest to the NVMe-SSD at once.
 * Basic PostGIS support
+    * It allows to off-load geolocational analytics to GPU. We will support very limited number of, but frequently used, PostGIS functions on GPU.
 * NVMe-over-Fabric support
-* Edge-query execution with external PCIe I/O box
+    * Enhancement of Linux kernel driver side
 * OnSSD row2column conversion
-* Automatic PCIe topology optimization
+    * Enhancement based on intelligent SSD which can implement custom logic on the device.
+    * It converts row-format of PostgreSQL to columnar-format on SSD device, prior to the PCIe packet transfer from NVMe controller to host/GPU memory.
+    * It allows to minimize the bandwidth consumption over PCIe bus, and pull out maximum performance of GPU's device memory because of coalesced memory access pattern.
 * cuPy data format support at gstore_fdw
+    * gstore_fdw already supports to export its device memory for third party applications. This enhancement intends to exchange data frames among deep-learning framework implemented with Python.
+* gstore_fdw as source of GpuScan/GpuJoin/GpuPreAgg
+    * even though it has limited capacity, can offer the fastest storage for GPU computing.
+* Streaming data support at gstore_fdw
+* GPU device function with returns varlena type
+    * An infrastructure feature to off-load SQL functions with returns variable-length datum.
+* Fully utilization of managed device memory
+    * It eventually solves device memory starvation problem on inner-hash table. Needs an enhancement of CUDA by NVIDIA.
 * Incremental improvement
     * Usability, Quality, Performance, ...
 * ...and any ideas?
 
-## Rejected Features
+## Features we shall not support
 * OpenCL support
     * Former version of PG-Strom once tried to use OpenCL as an infrastructure of GPU devices. However, software quality of device driver by some vendors is not sufficient. It was hard to maintain kernel code that is workable on multiple vendors/devices, even though people expect application will work any GPU devices.
     * Time lag of edge features getting available, like dynamic parallelism, unified virtual memory and so on.
