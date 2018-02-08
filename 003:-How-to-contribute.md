@@ -38,8 +38,6 @@ If you are not certain whether the strange behavior on your site is bug or not, 
 
 ## New features
 
-If you got troubles like incorrect results, system crash / lockup, or something strange behavior, please open a new issue with **bug** tag at the https://github.com/heterodb/pg-strom/issues .
-
 If you have any ideas of new features, please open a new issue with **feature** tag at the https://github.com/heterodb/pg-strom/issues, then have a discussion with other developers.
 
 A preferable design proposal will contain the items below.
