@@ -7,9 +7,9 @@ This note introduces the brief features list and schedule that PG-Strom developm
 * Planned feature freeze Mid of Jan-2018.
 * In-memory Columnar Cache (done)
     * It allows to cache PostgreSQL blocks on memory with conversion to columnar-format; for reduction of data transfer to GPU device, and for optimization of memory bus of GPU devices.
-* Test cases
-* RPM towards PGDG community package
-* Documentation update
+* Test cases (in progress)
+* RPM towards PGDG community package (done)
+* Documentation update (in progress)
 * CUDA Infrastructure Renew (done)
     * New GpuContext infrastructure (done)
         * Use of sync methods + worker threads, instead of CUDA async methods. It makes error handling and retry cases much simpler, and also make resource consumption under the control.
