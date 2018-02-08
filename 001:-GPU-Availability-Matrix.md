@@ -3,19 +3,19 @@
 ## Volta Architecture
 |GPU Model|Tested|PG-Strom v2|with NVMe|CC|# of cores|RAM|Memory Band|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-|Tesla V100|No|OK|Yes|7.0|5120|16GB|900GB/s|
+|Tesla V100|**Yes**|OK|Yes|7.0|5120|16GB|900GB/s|
 |TITAN V|No|OK|Yes|7.0|5120|12GB|652GB/s|
 
 ## Pascal Architecture
 |GPU Model|Tested|PG-Strom v2|with NVMe|CC|# of cores|RAM|Memory Band|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-|Tesla P100  |No|OK|Yes|6.0|3584|16GB|732GB/s|
+|Tesla P100  |**Yes**|OK|Yes|6.0|3584|16GB|732GB/s|
 |Tesla P100  |No|OK|Yes|6.0|3584|12GB|549GB/s|
-|Tesla P40   |***Yes***|OK|Yes|6.1|3840|24GB|346GB/s|
+|Tesla P40   |**Yes**|OK|Yes|6.1|3840|24GB|346GB/s|
 |Tesla P4    |No|OK|No|6.1|2560|8GB|192GB/s|
 |Titan X     |No|OK|No|6.1|3584|12GB|480GB/s|
-|GTX 1080 Ti |***Yes***|OK|No|6.1|3584|11GB|484GB/s|
-|GTX 1080    |***Yes***|OK|No|6.1|2560|8GB|320GB/s|
+|GTX 1080 Ti |**Yes**|OK|No|6.1|3584|11GB|484GB/s|
+|GTX 1080    |**Yes**|OK|No|6.1|2560|8GB|320GB/s|
 |GTX 1070    |No|OK|No|6.1|1920|8GB|256GB/s|
 |GTX 1060    |No|unrecommended|No|6.1|1280|6GB|192GB/s|
 |GTX 1060    |No|unrecommended|No|6.1|1152|3GB|192GB/s|
