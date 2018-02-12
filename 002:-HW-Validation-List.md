@@ -15,10 +15,10 @@ This section shows a list of complete systems which we have validated.
 |Type|Parts Name|# of items|Memo|
 |:--:|:--------:|:--------:|:---|
 |Barebone|SYS-1019GP-TT|1|1U Rack Server|
-|CPU|Intel Xeon Gold 6126T (12C, 2.6GHz)|1||
-|RAM|32GB DIMM(DDR4-2666)|6|192GB in total|
-|GPU|NVIDIA Tesla P40 (3840C, 24GB)|1||
-|SSD|Intel DC P4600 (2.0TB, HHHL)|3||
+|CPU|Intel Xeon Gold 6126T|1|12C,24HT,2.6GHz|
+|RAM|DDR4-2666 32GB DIMM|6|192GB in total|
+|GPU|NVIDIA Tesla P40|1|3840C, 24GB, Pascal|
+|SSD|Intel DC P4600|3|2.0TB, HHHL|
 |HDD|2.0TB (SATA; 2.5inch; 7.2krpm)|6||
 |N/W|Built-in 10Gb ethernet|2||
 |Misc|RSC-R1UG-2E8G-UP|1|Left Riser Card for dual PCIe x8 slot, instead of solo PCIe x16 slot|
