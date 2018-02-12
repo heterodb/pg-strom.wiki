@@ -21,7 +21,7 @@ This section shows a list of complete systems which we have validated.
 |SSD|Intel DC P4600|3|2.0TB, HHHL|
 |HDD|2.0TB (SATA; 2.5inch; 7.2krpm)|6||
 |N/W|Built-in 10Gb ethernet|2||
-|Misc|RSC-R1UG-2E8G-UP|1|Left Riser Card for dual PCIe x8 slot, instead of solo PCIe x16 slot|
+|Misc|RSC-R1UG-2E8G-UP|1|Left Riser Card for dual PCIe x8 slot|
 
 **Installation Note**
 - `NVIDIA Tesla P40` GPU is installed on the left PCIe slot (x16) from the rear. 
