@@ -23,7 +23,7 @@ Please ensure the items below on bug reports.
 - Whether you can reproduce the same problem on the latest revision?
     - Hopefully, we recommend to test on the latest OS, CUDA, PostgreSQL and related software.
 - Whether you can reproduce the same problem if PG-Strom is disabled?
-    - GPU option ```pg_strom.enabled``` can turn on/off PG-Strom.
+    - GUC option ```pg_strom.enabled``` can turn on/off PG-Strom.
 - Is there any known issues on the issue tracker of GitHub?
     - Please don't forget to search _closed issues_
 
@@ -31,7 +31,7 @@ The information below are helpful for bug-reports.
 - Output of ```EXPLAIN VERBOSE``` for the queries in trouble.
 - Data structure of the tables involved with ```\d <table name>``` on ```psql``` command.
 - Log messages (verbose messages are more helpful)
-- Status of GPU options you modified from the default configurations.
+- Status of GUC options you modified from the default configurations.
 - Hardware configuration - GPU model and host RAM size especially.
 
 If you are not certain whether the strange behavior on your site is bug or not, please report it to the mailing-list prior to the open a new issue ticket. Developers may be able to suggest you next action - like a request for extra information.
