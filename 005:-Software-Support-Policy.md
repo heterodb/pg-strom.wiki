@@ -10,7 +10,7 @@ We always focus on the latest releases which are distributed from the [HeteroDB 
 The PG-Strom development team will support the latest release which are distributed from the [HeteroDB Software Distribution Center](https://heterodb.github.io/swdc/) only.
 So, people who met troubles needs to ensure the problems can be reproduced with the latest release.
 
-Please note that it is volunteer based community policy, so our support is best effort and no SLA definition.
+Please note that it is volunteer based community support policy, so our support is best effort and no SLA definition.
 If you need commercial support, contact to HeteroDB,Inc (<contact@heterodb.com>).
 
 ## Versioning Policy
