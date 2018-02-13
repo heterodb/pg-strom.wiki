@@ -29,7 +29,7 @@ Please ensure the items below on bug reports.
 
 The information below are helpful for bug-reports.
 - Output of ```EXPLAIN VERBOSE``` for the queries in trouble.
-- Data structure of the tables involved with ```\d <table name>``` on ```psql``` command.
+- Data structure of the tables involved with ```\d+ <table name>``` on ```psql``` command.
 - Log messages (verbose messages are more helpful)
 - Status of GUC options you modified from the default configurations.
 - Hardware configuration - GPU model and host RAM size especially.
