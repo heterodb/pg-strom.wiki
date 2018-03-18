@@ -36,6 +36,9 @@ This note introduces the brief features list and schedule that PG-Strom developm
     * Edge-query execution with external PCIe I/O box
     * Automatic PCIe topology optimization
     * The upcoming PostgreSQL v11 shall have hash-partitioning and parallel-append. These are the key features to support multiple GPUs platform, because prior CPU parallel execution does not run background workers on multiple tables in parallel. Thus, we could not use multiple NVMe-SSDs on behalf of tablespace, and it also means we can (usually) activate only one GPU device which is closest to the NVMe-SSD at once.
+* Mixed custom PL/CUDA function support
+    * It allows to use custom GPU-code as a part of WHERE-clause.
+    * PL/CUDA function must work with single-thread per invocation, with no extra buffer requirements.
 * Basic PostGIS support
     * It allows to off-load geolocational analytics to GPU. We will support very limited number of, but frequently used, PostGIS functions on GPU.
 * NVMe-over-Fabric support
