@@ -23,25 +23,30 @@ This section shows a list of complete systems which we have validated.
 |N/W|Built-in 10Gb ethernet|2||
 |Misc|RSC-R1UG-2E8G-UP|1|Left Riser Card for dual PCIe x8 slot|
 
-**Installation Note**
-- `NVIDIA Tesla P40` GPU is installed on the left PCIe slot (x16) from the rear. 
-- `Intel DC P4600` SSDs are installed on the center PCIe slot (x16), right upper/lower PCIe slot (x8) from the rear.
-
-**Softwares on validation**
-- CentOS 7.4 (kernel: 3.10.0-693.17.1.el7, glibc-2.17-196.el7_4.2)
-- CUDA 9.1 + nvidia driver 387.26
-- PostgreSQL 10.1
-- PG-Strom v2.0
-
-**Provider Info**
-- Provider
+- **Installation Note**
+    - `NVIDIA Tesla P40` GPU is installed on the left PCIe slot (x16) from the rear. 
+    - `Intel DC P4600` SSDs are installed on the center PCIe slot (x16), right upper/lower PCIe slot (x8) from the rear.
+- **Provider Info**
     - HeteroDB,Inc
-- Contact
-    - contact@heterodb.com
+    - Location: Tokyo/Japan
+    - Contact: contact@heterodb.com
 
-# NVMe-SSD Validation List
+# Software Support List
 
-This section shows a list of NVMe-SSD systems which we have validated using micro test.
+## General Requirement
+
+- **Operating System**
+    - Red Hat Enterprise Server 7.3 or later (x86_64)
+    - CentOS 7.3 or later (x86_64)
+- **CUDA Toolkit**
+    - NVIDIA CUDA Toolkit 9.1
+- **PostgreSQL**
+    - PostgreSQL v9.6.x
+    - PostgreSQL v10.x
+
+# FYI: NVMe-SSD models which we had run
+
+This section shows a list of NVMe-SSD systems which we have tested in the past.
 
 |Vendor|Model|Form|Capacity|SeqRead [MB/s]|PCIe Spec|Memo|
 |:-------:|:-----------|:---:|:-----|:-------:|:-----------|:---|
