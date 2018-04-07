@@ -5,10 +5,16 @@ It is identical with in-kernel buffer format of `KDS_FORMAT_COLUMN`; which is us
 
 # Description
 
+The `pgstrom` format has its own header section which includes metadata of the relation and columns at head of the data block, than column oriented data blocks follows for each columns.
+
+<img src="./images/301_kds_column_layout.png" width="640">
+
+
+
+
+
 The `pgstrom` format has its own header section which includes metadata of columns.
 The related data structures are defined at `cuda_common.h` as follows.
-
-
 
 ```
 typedef struct {
@@ -31,7 +37,7 @@ typedef struct {
     kern_colmeta    colmeta[FLEXIBLE_ARRAY_MEMBER]; /* metadata of columns */
 } kern_data_store;
 ```
-
+The `colmeta` array on the tail of `kern_data_store` contains the following properties for each column. This array has `ncols` items.
 
 ```
 typedef struct {
@@ -60,7 +66,7 @@ typedef struct {
 ```
 
 
-<img src="./images/301_kds_column_layout.png" width="640">
+
 
 
 
