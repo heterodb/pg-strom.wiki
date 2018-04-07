@@ -81,6 +81,8 @@ If column has fixed-length value, the data block begins by a simple array of the
 
 If column has variable-length values, the data block begins by a simple array of the offset to the extra area. This index is 32bit from **head of the data blocks** (not head of the preserved memory region!) to the extra area which contains variable length values. Like `va_offset`, you have to shift the offset by 3bit left. If offset value is zero, it means NULL.
 
+In case when multiple-rows contains identical variable-length values, they shares same extra buffer region, thus, dictionary-based compression is built-in as a nature of this format.
+
 ## Service Routine
 
 The above data format may be changed in the future version.
