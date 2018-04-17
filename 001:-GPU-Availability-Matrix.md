@@ -4,7 +4,7 @@
 |GPU Model|Tested|PG-Strom v2|with NVMe|CC|# of cores|RAM|Memory Band|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |Tesla V100|**Yes**|OK|Yes|7.0|5120|16GB|900GB/s|
-|TITAN V|No|OK|Yes|7.0|5120|12GB|652GB/s|
+|TITAN V|No|OK|No|7.0|5120|12GB|652GB/s|
 
 ## Pascal Architecture
 |GPU Model|Tested|PG-Strom v2|with NVMe|CC|# of cores|RAM|Memory Band|
