@@ -75,4 +75,5 @@ This note introduces the brief features list and schedule that PG-Strom developm
 
 # Metadata
 - Author: KaiGai Kohei <kaigai@heterodb.com>, tw:@kkaigai
-- Update Date: 18-Jan-2018
+- Initial Date: 18-Jan-2018
+- Update Date: 18-Apr-2018
