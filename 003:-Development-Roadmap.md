@@ -2,33 +2,15 @@
 This note introduces the brief features list and schedule that PG-Strom development team plans to implement in the near future.
 
 # Description
-## v2.0 - (target: End of Mar-2018)
 
-* Planned feature freeze Mid of Jan-2018.
-* In-memory Columnar Cache (done)
-    * It allows to cache PostgreSQL blocks on memory with conversion to columnar-format; for reduction of data transfer to GPU device, and for optimization of memory bus of GPU devices.
-* Test cases (in progress)
-* RPM towards PGDG community package (done)
-* Documentation update (in progress)
-* CUDA Infrastructure Renew (done)
-    * New GpuContext infrastructure (done)
-        * Use of sync methods + worker threads, instead of CUDA async methods. It makes error handling and retry cases much simpler, and also make resource consumption under the control.
-    * Update of GpuScan (done)
-    * Update of GpuJoin (done)
-    * Update of GpuPreAgg (done)
-* Based on PostgreSQL v9.6 (done)
-    * CPU+GPU Hybrid Parallelism (done)
-    * Support of the new planner structure (done)
-* Support of PostgreSQL v10 (done)
-* SSD-to-GPU Direct SQL Execution (done)
-    * Cooperation with nvme-strom kernel module enables P2P DMA of SSD blocks to GPU RAM, then PG-Strom runs SQL workloads on GPU as usual. It pulls out almost wired performance of NVMe-SSD
-* GpuPreAgg + GpuJoin + GpuScan combined kernel (done)
-* Utilization of demand paging on GPU device memory (done)
-    * Minimum required CC raised to 6.0 (Pascal) from 3.5
-* FDW of persistent GPU device memory (done)
-* Incremental improvements
+## Top-5 Max attention features
+* BRIN Index support
+* PostgreSQL v11 support
+* cuPy data format support at gstore_fdw
+* GPU device function with returns varlena type
+* NVMe-over-Fabric support
 
-## Post-v2.0 Features (Since Apr-2018)
+## Idea for features
 * BRIN Index support
     * An improvement for time-series analytics
 * PostgreSQL v11 support
@@ -57,11 +39,28 @@ This note introduces the brief features list and schedule that PG-Strom developm
     * Pre-configured virtual-machine images.
 * GPU device function with returns varlena type
     * An infrastructure feature to off-load SQL functions with returns variable-length datum.
+* MVCC support on device side
+    * Now we have no MVCC support in the device code, so all the visibility checks must be applied on the host code.
+    * If we don't need visibility-map, we can apply SSD-to-GPU Direct SQL Execution for hot data.
+* Compression support of in-memory columnar cache
+    * It needs reliable decompression code which support GPU-parallel execution.
+    * Serial decompression logic is also available, but concern for its performance.
 * Fully utilization of managed device memory
     * It eventually solves device memory starvation problem on inner-hash table. Needs an enhancement of CUDA by NVIDIA.
 * Incremental improvement
     * Usability, Quality, Performance, ...
 * ...and any ideas?
+
+## Features we already support
+* In-memory Columnar Cache (v2.0)
+* Based on PostgreSQL v9.6 (v2.0)
+    * CPU+GPU Hybrid Parallelism (done)
+    * Support of the new planner structure (done)
+* Support of PostgreSQL v10 (v2.0)
+* SSD-to-GPU Direct SQL Execution (v2.0)
+* GpuPreAgg + GpuJoin + GpuScan combined kernel (v2.0)
+* Utilization of demand paging on GPU device memory (v2.0)
+* FDW of persistent GPU device memory (v2.0)
 
 ## Features we shall not support
 * OpenCL support
