@@ -10,7 +10,7 @@ This note introduces the brief features list and schedule that PG-Strom developm
 * GPU device function with returns varlena type
 * NVMe-over-Fabric support
 
-## Idea for features
+## Idea of New Features
 * BRIN Index support
     * An improvement for time-series analytics
 * PostgreSQL v11 support
@@ -47,6 +47,8 @@ This note introduces the brief features list and schedule that PG-Strom developm
     * Serial decompression logic is also available, but concern for its performance.
 * Fully utilization of managed device memory
     * It eventually solves device memory starvation problem on inner-hash table. Needs an enhancement of CUDA by NVIDIA.
+* Binary Library linkage
+    * CUDA9.x NVRTC looks to us longer time for code build. Currently, we build cuda_xxxx.h code from the source, thus, it may take extra code optimization for static code.
 * Incremental improvement
     * Usability, Quality, Performance, ...
 * ...and any ideas?
