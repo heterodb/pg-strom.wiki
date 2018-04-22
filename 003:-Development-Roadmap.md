@@ -45,6 +45,8 @@ This note introduces the brief features list and schedule that PG-Strom developm
 * Compression support of in-memory columnar cache
     * It needs reliable decompression code which support GPU-parallel execution.
     * Serial decompression logic is also available, but concern for its performance.
+* Semi-/Anti-Join support
+    * Unless these special JOIN support, it is hard to achieve higher performance on TPC-H/DBT-3 workloads.
 * Fully utilization of managed device memory
     * It eventually solves device memory starvation problem on inner-hash table. Needs an enhancement of CUDA by NVIDIA.
 * Binary Library linkage
