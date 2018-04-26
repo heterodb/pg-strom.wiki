@@ -19,9 +19,8 @@ This section shows a list of complete systems which we have validated.
 |RAM|DDR4-2666 32GB DIMM|6|192GB in total|
 |GPU|NVIDIA Tesla P40|1|3840C, 24GB, Pascal|
 |SSD|Intel DC P4600|3|2.0TB, HHHL|
-|HDD|2.0TB (SATA; 2.5inch; 7.2krpm)|6||
+|HDD|SATA 2.0TB (2.5inch; 7.2krpm)|6||
 |N/W|Built-in 10Gb ethernet|2||
-|Misc|RSC-R1UG-2E8G-UP|1|Left Riser Card for dual PCIe x8 slot|
 
 - **Installation Note**
     - `NVIDIA Tesla P40` GPU is installed on the left PCIe slot (x16) from the rear. 
