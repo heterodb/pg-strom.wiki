@@ -7,16 +7,27 @@ The latest CUDA Toolkit still have missing features which can make PG-Strom impl
 
 ## IPC capability for managed memory
 
-CUDA driver API supports to exchange GPU device memory inter processes, using `cuIpcGetMemHandle` and `cuIpcOpenMemHandle `. It is **potentially** very valuable feature when multiple background workers of PostgreSQL refers a particular shared data structure, like:
+CUDA driver API supports to exchange GPU device memory inter-processes, using `cuIpcGetMemHandle` and `cuIpcOpenMemHandle `. It is **potentially** very valuable when multiple background workers of PostgreSQL refers shared data structures.
+However, these APIs support only device memory region acquired by `cuMemAlloc()`, but does not support managed device memory acquired by `cuMemAllocManaged`.
+
+`cuMemAlloc()` immediately allocates GPU device memory with physical page frames, and returns its device memory address which is independent from the host memory space.
+On the other hands, `cuMemAllocManaged()` acquires a unified virtual address space of GPU device memory when it is called, then physical page frames shall be allocated on the demand (if Pascal/Volta).
+
+One major advantage of the managed device memory is unified virtual address between host and device.
+However, it is not significant for our usage. A careful programming can handle differences in address space.
+From the standpoint of database workloads, demand paging is a highly significant and helpful feature for the task we cannot preliminary predict its result-buffer size, or size of data-set is obviously larger than GPU device memory.
+
+For example, we cannot know how many aggregation-groups are generated prior to execution of `GROUP BY` workloads (even though optimizer **estimates** number of groups; but often incorrect x10-x1000 times large), so it needs enough margin more than necessity. The managed device memory is suitable for this kind of usage because demand paging allocates the least required physical device pages.
+
+Our problem is that the latest CUDA Toolkit still does not support IPC functionality (`cuIpcGetMemHandle` and `cuIpcOpenMemHandle`) for managed device memory. It prevents us to utilize the demand paging feature on some shared (by multiple PostgreSQL processes) buffers, like:
+
 * Inner-buffer of GpuJoin
 * Final-buffer of GpuPreAgg
 * Backend storage of Gstore_fdw
 * In-memory columnar cache storage 
 
-However, these APIs support only device memory region acquired by `cuMemAlloc()`, but does not support managed device memory acquired by `cuMemAllocManaged`.
 
-`cuMemAlloc()` immediately allocates GPU device memory with physical page frames. It is simplest, but we have to acquire maximally expected size for the workloads we cannot predict its result size correctly.
-On the other hands, `cuMemAllocManaged()` acquires a unified virtual address space of GPU device memory when it is called, then physical page frames shall be allocated on the demand. So, even if we cannot predicate actually required memory size by the workload, managed device memory allows to consume minimum physical device pages.
+ So, even if we cannot predicate actually required memory size by the workload, managed device memory allows to consume minimum physical device pages.
 Usually, it is hard to predict the result size for most of SQL workloads. So, demand-paging capability by the managed memory is quite helpful for PG-Strom.
 
 Since IPC related stuff does not support managed memory, our implementation must use the second best.
