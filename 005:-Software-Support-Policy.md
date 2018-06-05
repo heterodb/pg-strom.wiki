@@ -24,5 +24,5 @@ Its major version shall be incremented in the following situation.
 - New version adds epoch making features.
 
 # Metadata
-Author: KaiGai Kohei kaigai@heterodb.com, TW:@kkaigai
-Initial Date: 19-Jan-2018
+- Author: KaiGai Kohei kaigai@heterodb.com, TW:@kkaigai
+- Initial Date: 19-Jan-2018
