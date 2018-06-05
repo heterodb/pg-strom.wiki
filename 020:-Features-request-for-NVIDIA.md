@@ -51,7 +51,8 @@ Thus, although we know MPS makes sense for PG-Strom, we have to recommend users 
 NVIDIA's developer also mentioned about this topic in the [developer blog: Inside Volta](https://devblogs.nvidia.com/inside-volta/#comment-3304407376), and he said this functionality should be supportable on Volta MPS in the future.
 
 # Status updates
-
+* 5-Jun-2018 : Report "IPC capability for managed memory" to NVIDIA's bug tracker
+* 5-Jun-2018 : Report "Dynamic parallelism support on MPS" to NVIDIA's bug tracker
 
 # Metadata
 * Author: KaiGai Kohei kaigai@heterodb.com
