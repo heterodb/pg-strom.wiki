@@ -34,6 +34,11 @@ Due to the technical reason, IPC capability for managed memory is very valuable 
 
 Please note that unified-addressing is not a significant feature for us. Even if `cuIpcOpenMemHandle` returns a different address from the owner process, it is still valuable and makes sense.
 
+### Status updates
+
+* 5-Jun-2018 : Report "IPC capability for managed memory" to NVIDIA's bug tracker
+* 8-Jun-2018: Open a thread in NVIDIA developer forum: [[THREAD]](https://devtalk.nvidia.com/default/topic/1036370/)
+
 ## Dynamic parallelism support on MPS
 
 Multi-Process Service (MPS) allows to share a CUDA context with multiple processes.
@@ -50,9 +55,9 @@ Thus, although we know MPS makes sense for PG-Strom, we have to recommend users 
 
 NVIDIA's developer also mentioned about this topic in the [developer blog: Inside Volta](https://devblogs.nvidia.com/inside-volta/#comment-3304407376), and he said this functionality should be supportable on Volta MPS in the future.
 
-# Status updates
-* 5-Jun-2018 : Report "IPC capability for managed memory" to NVIDIA's bug tracker
+### Status updates
 * 5-Jun-2018 : Report "Dynamic parallelism support on MPS" to NVIDIA's bug tracker
+* 8-Jun-2018: Open a thread in NVIDIA developer forum: [[THREAD]](https://devtalk.nvidia.com/default/topic/1036372/)
 
 # Metadata
 * Author: KaiGai Kohei kaigai@heterodb.com
