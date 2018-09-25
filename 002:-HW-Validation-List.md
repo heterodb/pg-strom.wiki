@@ -24,7 +24,7 @@ This section shows a list of complete systems which we have validated.
 
 - **Installation Note**
     - `NVIDIA Tesla P40` GPU is installed on the left PCIe slot (x16) from the rear. 
-    - `Intel DC P4600` SSDs are installed on the center PCIe slot (x16), right upper/lower PCIe slot (x8) from the rear.
+    - `Intel DC P4600` SSDs are installed on the center PCIe slot (x16), right upper/lower PCIe slot (x8) (by riser card) from the rear.
 - **Provider Info**
     - HeteroDB,Inc
     - Location: Tokyo/Japan
@@ -38,7 +38,7 @@ This section shows a list of complete systems which we have validated.
     - Red Hat Enterprise Server 7.3 or later (x86_64)
     - CentOS 7.3 or later (x86_64)
 - **CUDA Toolkit**
-    - NVIDIA CUDA Toolkit 9.1
+    - NVIDIA CUDA Toolkit 9.2
 - **PostgreSQL**
     - PostgreSQL v9.6.x
     - PostgreSQL v10.x
@@ -50,6 +50,6 @@ This section shows a list of NVMe-SSD systems which we have tested in the past.
 |Vendor|Model|Form|Capacity|SeqRead [MB/s]|PCIe Spec|Memo|
 |:-------:|:-----------|:---:|:-----|:-------:|:-----------|:---|
 |Intel    |750 SSD     |HHHL |400GB |2200MB/s |PCIe 3.0 x4 ||
-|Samsung  |PRO 960SSD  |M.2  |512GB |3500MB/s |PCIe 3.0 x4 ||
-|HGST     |SN260       |HHHL |7.6TB |6100MB/s |PCIe 3.0 x8 |via carrier board|
+|Samsung  |PRO 960SSD  |M.2  |512GB |3500MB/s |PCIe 3.0 x4 |using carrier board|
+|HGST     |SN260       |HHHL |7.6TB |6100MB/s |PCIe 3.0 x8 ||
 |Intel    |DC P4600    |HHHL |2.0TB |3200MB/s |PCIe 3.0 x4 ||
