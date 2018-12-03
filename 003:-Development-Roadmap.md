@@ -3,54 +3,42 @@ This note introduces the brief features list and schedule that PG-Strom developm
 
 # Description
 
-## Top-5 Max attention features
-* BRIN Index support
-* PostgreSQL v11 support
-* cuPy data format support at gstore_fdw
-* GPU device function with returns varlena type
+## Top-5 priority feature
+* Gstore_Fdw as source of queries
 * NVMe-over-Fabric support
+* Arrow_fdw support
+* Deployment on Cloud environment
+* PostgreSQL Upstream Works
 
 ## Idea of New Features
-* BRIN Index support
-    * An improvement for time-series analytics
-* PostgreSQL v11 support
-    * Enhancement towards multi-GPUs platform
-    * Edge-query execution with external PCIe I/O box
-    * Automatic PCIe topology optimization
-    * The upcoming PostgreSQL v11 shall have hash-partitioning and parallel-append. These are the key features to support multiple GPUs platform, because prior CPU parallel execution does not run background workers on multiple tables in parallel. Thus, we could not use multiple NVMe-SSDs on behalf of tablespace, and it also means we can (usually) activate only one GPU device which is closest to the NVMe-SSD at once.
-* Mixed custom PL/CUDA function support
-    * It allows to use custom GPU-code as a part of WHERE-clause.
-    * PL/CUDA function must work with single-thread per invocation, with no extra buffer requirements.
+* PostgreSQL Upstream Works
+    * Join-pushdown to partition table
+    * Alternative of visibility map for zheap table
+* PostgreSQL v11 support (almost done)
+    * TODO: add support of ALTER TABLE ADD COLUMN DEFAULT
+    * TODO: partition pruning on execution stage
 * Basic PostGIS support
     * It allows to off-load geolocational analytics to GPU. We will support very limited number of, but frequently used, PostGIS functions on GPU.
-* NVMe-over-Fabric support
-    * Enhancement of Linux kernel driver side
-* OnSSD row2column conversion
-    * Enhancement based on intelligent SSD which can implement custom logic on the device.
-    * It converts row-format of PostgreSQL to columnar-format on SSD device, prior to the PCIe packet transfer from NVMe controller to host/GPU memory.
-    * It allows to minimize the bandwidth consumption over PCIe bus, and pull out maximum performance of GPU's device memory because of coalesced memory access pattern.
-* cuPy data format support at gstore_fdw
-    * gstore_fdw already supports to export its device memory for third party applications. This enhancement intends to exchange data frames among deep-learning framework implemented with Python.
-* gstore_fdw as source of GpuScan/GpuJoin/GpuPreAgg
-    * even though it has limited capacity, can offer the fastest storage for GPU computing.
+    * TODO: Find out an early adopter user who can provide the workload and dataset.
+* NVMe-over-Fabric support (almost done)
+* Arrow_fdw support
+    * A FDW which maps Apache Arrow file as if database table.
+    * GPU kernels understand the format, and SSD-to-GPU Direct SQL is supported if files are on NVME-SSD.
+* Gstore_Fdw as source of queries (WIP)
+    * Even though it has limited capacity, it can offer the fastest storage for GPU computing.
+    * GpuSort makes sense on Gstore_Fdw only, because we can guarantee all the data is loaded on GPU RAM.
+    * GpuSort may be a killer feature for (simple) window function.
 * Deployment on Cloud environment
-    * Likely, integration with CitusDB is needed for scaling-out.
-    * Storage based on columnar-cache, or NVMe-over-Fabric if available.
-    * Pre-configured virtual-machine images.
-* GPU device function with returns varlena type
-    * An infrastructure feature to off-load SQL functions with returns variable-length datum.
+    * Microsoft Azure is the first choice, because relatively large host RAM on GPU instance. (GPU:RAM ratio is 1:112GB)
+    * Tokyo region will support NCv3 instance type at 2019-1Q.
+    * Cloud deployment is mostly analytics intensive, not log-processing, because no cloud provider support NVME-SSD and GPU together.
 * MVCC support on device side
     * Now we have no MVCC support in the device code, so all the visibility checks must be applied on the host code.
     * If we don't need visibility-map, we can apply SSD-to-GPU Direct SQL Execution for hot data.
-* Compression support of in-memory columnar cache
-    * It needs reliable decompression code which support GPU-parallel execution.
-    * Serial decompression logic is also available, but concern for its performance.
 * Semi-/Anti-Join support
     * Unless these special JOIN support, it is hard to achieve higher performance on TPC-H/DBT-3 workloads.
-* Fully utilization of managed device memory
-    * It eventually solves device memory starvation problem on inner-hash table. Needs an enhancement of CUDA by NVIDIA.
-* Binary Library linkage
-    * CUDA9.x NVRTC looks to us longer time for code build. Currently, we build cuda_xxxx.h code from the source, thus, it may take extra code optimization for static code.
+* PL/CUDA Binary
+    * It allows deployment binary implementation of PL/CUDA function. Probably, make sense for 3rd party who provide their own solution.
 * Incremental improvement
     * Usability, Quality, Performance, ...
 * ...and any ideas?
@@ -65,6 +53,9 @@ This note introduces the brief features list and schedule that PG-Strom developm
 * GpuPreAgg + GpuJoin + GpuScan combined kernel (v2.0)
 * Utilization of demand paging on GPU device memory (v2.0)
 * FDW of persistent GPU device memory (v2.0)
+* BRIN Index Support (v2.0)
+* Device functions which return varlena value (v2.1)
+* cuPy data format support at gstore_fdw (v2.1)
 
 ## Features we shall not support
 * OpenCL support
@@ -80,4 +71,4 @@ This note introduces the brief features list and schedule that PG-Strom developm
 # Metadata
 - Author: KaiGai Kohei <kaigai@heterodb.com>, tw:@kkaigai
 - Initial Date: 18-Jan-2018
-- Update Date: 18-Apr-2018
+- Update Date: 03-Dec-2018
