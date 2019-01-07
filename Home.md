@@ -11,7 +11,7 @@ This is center of the knowledge to administrate, optimize and develop PG-Strom f
 - ```5xx```: reserved
 - ```6xx```: reserved
 - ```7xx```: reserved
-- ```8xx```: reserved
+- ```8xx```: Notes of general knowledge and tips
 - ```9xx```: Internal architecture & technology background
 
 ## Style guideline
