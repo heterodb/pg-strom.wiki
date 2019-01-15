@@ -88,8 +88,35 @@ Also note that this example specifies the scale-factor = 401. It means the datab
 
 ## Run SSBM query
 
+You can find 13-queries of SSBM at `test/sql`.
+Run these scripts as follows.
+
+```
+$ psql ssbm
+ssbm=# \timing on
+Timing is on.
+
+ssbm=# \i test/sql/ssbm-11.sql
+   revenue
+--------------
+ 446031203850
+(1 row)
+
+Time: 21514.983 ms (00:21.515)
+```
+You can run other test cases (`test/sql/ssbm-*.sql`) in a similar way.
+
+`psql` shows query execution time (smaller it better). We usually calculate query execution throughput (bigger is better) by `Total database size[MB]` / `Query execution time[sec]`.
+For example, total database size is 353GB if scaling factor is 401. If query execution time is 60.0 sec, its throughput is `(353 * 1024) / 60.0 = 6024.5MB/s`, because SSBM never scans `lineorder` table multiple times.
+
+For the test cases where total database size is larger than the system main memory, we usually preset the following parameters for better results. Just for your information.
+```
+SET pg_strom.enabled = on;
+SET max_parallel_workers_per_gather = 2;
+SET parallel_setup_cost = 100000;
+```
+
 # Metadata
 * Author: KaiGai Kohei <kaigai@heterodb.com>
 * Initial Date: 07-Jan-2019
 * Software version: PG-Strom v2.1devel
-
