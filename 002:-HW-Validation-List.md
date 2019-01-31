@@ -38,7 +38,7 @@ This section shows a list of complete systems which we have validated.
     - Red Hat Enterprise Server 7.3 or later (x86_64)
     - CentOS 7.3 or later (x86_64)
 - **CUDA Toolkit**
-    - NVIDIA CUDA Toolkit 9.2
+    - NVIDIA CUDA Toolkit 10.0
 - **PostgreSQL**
     - PostgreSQL v9.6.x
     - PostgreSQL v10.x
