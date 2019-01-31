@@ -53,3 +53,4 @@ This section shows a list of NVMe-SSD systems which we have tested in the past.
 |Samsung  |PRO 960SSD  |M.2  |512GB |3500MB/s |PCIe 3.0 x4 |using carrier board|
 |HGST     |SN260       |HHHL |7.6TB |6100MB/s |PCIe 3.0 x8 ||
 |Intel    |DC P4600    |HHHL |2.0TB |3200MB/s |PCIe 3.0 x4 ||
+|Intel    |DC P4511    |M.2  |1.0TB |1950MB/s |PCIe 3.0 x4 |using carrier board|
