@@ -1,5 +1,14 @@
 ***Notice***: This matrix does not guarantee you can run PG-Strom on the device as expected. A limited number of GPU models are actually tested by the PG-Strom development team, however, most of availability information is based on the specification. Please use this matrix with your own responsibility.
 
+## Turing Architecture
+|GPU Model|Tested|PG-Strom v2|with NVMe|CC|# of cores|RAM|Memory Band|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|NVIDIA T4|No|OK|**Need Information**|7.5|2560|16GB|320GB/s|
+|RTX 2080 Ti|No|OK|No|7.5|4352|11GB|616GB/s|
+|RTX 2080|No|OK|No|7.5|2944|8GB|448GB/s|
+|RTX 2070|No|OK|No|7.5|2304|8GB|448GB/s|
+|RTX 2060|No|OK|No|7.5|1920|6GB|336GB/s|
+
 ## Volta Architecture
 |GPU Model|Tested|PG-Strom v2|with NVMe|CC|# of cores|RAM|Memory Band|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
