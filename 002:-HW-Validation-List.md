@@ -35,13 +35,14 @@ This section shows a list of complete systems which we have validated.
 ## General Requirement
 
 - **Operating System**
-    - Red Hat Enterprise Server 7.3 or later (x86_64)
-    - CentOS 7.3 or later (x86_64)
+    - Red Hat Enterprise Server 7.4 or later (x86_64)
+    - CentOS 7.4 or later (x86_64)
 - **CUDA Toolkit**
-    - NVIDIA CUDA Toolkit 10.0
+    - NVIDIA CUDA Toolkit 10.1
 - **PostgreSQL**
     - PostgreSQL v9.6.x
     - PostgreSQL v10.x
+    - PostgreSQL v11.x
 
 # FYI: NVMe-SSD models which we had run
 
