@@ -6,8 +6,9 @@ It requires additional packages installation when we build extension modules (in
 # Solution
 
 ## CentOS 7.x
-Install `llvm-toolset-7` and `llvm5.0` package from the `extras` repository.
+Install `llvm5.0` package from the `extras` repository, and also install `llvm-toolset-7` and related packaged from the SCL(Software Collections) repository.
 ```
+# yum install centos-release-scl
 # yum install llvm-toolset-7 llvm5.0 --enablerepo=extras
 ```
 
