@@ -6,9 +6,9 @@ It requires additional packages installation when we build extension modules (in
 # Solution
 
 ## CentOS 7.x
-Install `llvm-toolset-7` and `llvm5.0` package from the `extra` repository.
+Install `llvm-toolset-7` and `llvm5.0` package from the `extras` repository.
 ```
-# yum install llvm-toolset-7 llvm5.0 --enablerepo=extra
+# yum install llvm-toolset-7 llvm5.0 --enablerepo=extras
 ```
 
 ## Red Hat Enterprise Linux 7.x
@@ -23,4 +23,5 @@ Once above packages are installed, you can build PG-Strom from the source toward
 # Metadata
 Author: KaiGai Kohei &lt;kaigai@heterodb.com&gt;
 Initial Date: 23-Jul-2019
+Update Date: 31-Aug-2019
 Software version: PG-Strom v2.1
