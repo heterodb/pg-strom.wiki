@@ -11,6 +11,7 @@ This section shows a list of complete systems which we have validated.
 ## [SuperServer SYS-4029GP-TRT](https://www.supermicro.com/en/products/system/4U/4029/SYS-4029GP-TRT.cfm)
 
 **Component List:**
+
 |Type|Parts Name|# of items|Memo|
 |:--:|:--------:|:--------:|:---|
 |Chassis|SYS-4029GP-TRT|1|4U Rack Server|
