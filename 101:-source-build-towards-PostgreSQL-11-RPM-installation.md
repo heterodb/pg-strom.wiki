@@ -16,7 +16,7 @@ Install `llvm5.0` package from the `extras` repository, and also install `llvm-t
 Install `llvm-toolset-7` and `llvm5.0` package from the `rhel-7-server-devtools-rpms` repository.
 
 ```
-# yum install llvm-toolset-7 llvm5.0 --enablerepo=rhel-7-server-devtools-rpms
+# yum install llvm-toolset-7 llvm5.0 devtoolset-7 --enablerepo=rhel-7-server-devtools-rpms
 ```
 
 Once above packages are installed, you can build PG-Strom from the source towards PostgreSQL 11 binary software distribution.
