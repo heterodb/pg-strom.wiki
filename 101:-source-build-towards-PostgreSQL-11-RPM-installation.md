@@ -9,7 +9,7 @@ It requires additional packages installation when we build extension modules (in
 Install `llvm5.0` package from the `extras` repository, and also install `llvm-toolset-7` and related packaged from the SCL(Software Collections) repository.
 ```
 # yum install centos-release-scl
-# yum install llvm-toolset-7 llvm5.0 --enablerepo=extras
+# yum install llvm-toolset-7 llvm5.0 devtoolset-7 --enablerepo=extras
 ```
 
 ## Red Hat Enterprise Linux 7.x
