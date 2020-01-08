@@ -40,9 +40,10 @@ CREATE TABLESPACE
 ```
 
 ## Create SSBM tables
-You may be able to find out DDL script at `utils/ssbm/ssbm-ddl.sql`.
+You may be able to find out DDL script at `test/ssbm/ssbm-ddl.sql`.
 ```
-$ psql -f /path/to/ssbm-ddl.sql
+$ git clone https://github.com/heterodb/pg-strom.git
+$ psql -f pg-strom/test/ssbm/ssbm-ddl.sql
 ```
 This script does not care about tablespace. So, run the command below to locate `lineorder` table which is the largest portion at the SSBM. It should be done prior to the data loading, because change of tablespace is an expensive operation for large table.
 ```
