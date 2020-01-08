@@ -87,6 +87,19 @@ So, you can load SSBM data using `COPY ... PROGRAM` command without any temporar
 Note that this example uses `\copy` command of `psql`, so argument of the `PROGRAM` clause is from standpoint of the client. Its command path is from the current working directory.
 Also note that this example specifies the scale-factor = 401. It means the database size is about 353GB.
 
+### vacuum analyze
+
+If you utilize SSD-to-GPU Direct SQL on SSBM, please don't forget to run `vacuum analyze` on the tables.
+Because current version of PG-Strom cannot check MVCC visibility of individual tuples on GPU-side, only "all-visible" blocks are directly loaded to GPU from NVME-SSD.
+The `vacuum analyze` command enforce to generate visibility map of the tables, so it is highly recommended before execution of the benchmark.
+```
+=# vacuum analyze customer;
+=# vacuum analyze date1;
+=# vacuum analyze part;
+=# vacuum analyze supplier;
+=# vacuum analyze lineorder;
+```
+
 ## Run SSBM query
 
 You can find 13-queries of SSBM at `test/sql`.
@@ -119,5 +132,5 @@ SET parallel_setup_cost = 100000;
 
 # Metadata
 * Author: KaiGai Kohei <kaigai@heterodb.com>
-* Initial Date: 07-Jan-2019
-* Software version: PG-Strom v2.1devel
+* Initial Date: 08-Jan-2020
+* Software version: PG-Strom v2.2
