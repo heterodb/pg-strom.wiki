@@ -130,7 +130,100 @@ SET max_parallel_workers_per_gather = 2;
 SET parallel_setup_cost = 100000;
 ```
 
+# Using arrow_fdw for lineorder
+
+`lineorder` table is the main part of the SSBM dataset. We can apply columnar storage using Arrow_Fdw and `pg2arrow`.
+Due to the nature of columnar storage, DBMS can load only referenced columns, therefore, it reduces amount of I/O.
+
+## Making Apache Arrow file
+
+`pg2arrow` is a utility command to run a supplied SQL command, and save its results as Apache Arrow file.
+The example below makes a clone of `lineorder` table in Apache Arrow format.
+```
+$ pg2arrow -h localhost -d ssbm -c 'SELECT lo_orderkey,lo_linenumber,lo_custkey,lo_partkey,lo_suppkey,lo_orderdate,lo_orderpriority,lo_shippriority,lo_quantity::int,lo_extendedprice::int,lo_ordertotalprice::int,lo_discount::int,lo_revenue::int,lo_supplycost::int,lo_tax::int,lo_commit_date,lo_shipmode FROM lineorder' -o flineorder.arrow
+```
+`-h` option specifies the server address, `-d` option specifies the source database, and `-c` option specifies a SQL command to run, then write to the file specified by `-o` option. If you want to dump a large table like `lineorder`, `--progress` may makes sense.
+
+### Why some numeric values should be casted to int/real
+
+Instead of `SELECT *`, the above example changes some `numeric` field to `int`.
+Please note that `numeric` data type in PostgreSQL is mapped to `Decimal` data type in Apache Arrow; that is 128bit fixed-point numbers. It means small digits numbers may consume more storage in `Arrow::Decimal` than `numeric` in PostgreSQL.
+For example, `234` is a three-digits number; that consumes 5-bytes in `numeric` (1byte for varlena header, 2bytes for numeric header, and 2bytes for four-digits at most). Because `Arrow::Decimal` takes 16bytes for any numbers, it is not efficient so much. If you know data range is sufficient for int/real, we like to recommend to cast.
+
+## Create a foreign table
+
+The SQL command below makes a foreign table that maps the Apache Arrow file above.
+```
+=# IMPORT FOREIGN SCHEMA flineorder FROM SERVER arrow_fdw INTO public OPTIONS (file '/path/to/flineorder.arrow');
+```
+It automatically constructs schema definition as a foreign table using Schema information built in Apache Arrow file.
+The `CREATE FOREIGN TABLE` command requires to specify columns definition list that strictly matches to the Field definitions in the Apache Arrow file, so the automatic way (`IMPORT FOREIGN SCHEMA`) will be comfortable for most people.
+
+## Run SSBM queries
+
+Replace `lineorder` in SSBM queries by `flineorder` to use the foreign-table above, instead of the row-store of PostgreSQL.
+```
+Example:Q1_1)
+select sum(lo_extendedprice*lo_discount) as revenue
+from flineorder,date1
+where lo_orderdate = d_datekey
+and d_year = 1993
+and lo_discount between 1 and 3
+and lo_quantity < 25;
+```
+
+## In case of partitioned table
+
+First of all, make Apache Arrow files for each partition-leaf table, using `pg2arrow`.
+
+Second, make a `flineorder` table as a partitioned table, but not a foreign table.
+Please don't forget to follow the data type, if you changed it on `pg2arrow`.
+```
+=# CREATE TABLE flineorder (
+       lo_orderkey numeric,
+       lo_linenumber integer,
+       lo_custkey numeric,
+       lo_partkey integer,
+       lo_suppkey numeric,
+       lo_orderdate integer,
+       lo_orderpriority character(15),
+       lo_shippriority character(1),
+       lo_quantity int,
+       lo_extendedprice int,
+       lo_ordertotalprice int,
+       lo_discount int,
+       lo_revenue int,
+       lo_supplycost int,
+       lo_tax int,
+       lo_commit_date character(8),
+       lo_shipmode character(10)
+)
+PARTITION BY HASH (lo_orderkey);
+```
+Then, add foreign-tables as a partition leaf.
+```
+=# CREATE FOREIGN TABLE flineorder__p0 PARTITION OF flineorder
+   FOR VALUES WITH ( MODULUS 3, REMAINDER 0 )
+   SERVER arrow_fdw
+   OPTIONS (file '/path/to/flineorder__p0.arrow');
+=# CREATE FOREIGN TABLE flineorder__p1 PARTITION OF flineorder
+   FOR VALUES WITH ( MODULUS 3, REMAINDER 1 )
+   SERVER arrow_fdw
+   OPTIONS (file '/path/to/flineorder__p1.arrow');
+=# CREATE FOREIGN TABLE flineorder__p2 PARTITION OF flineorder
+   FOR VALUES WITH ( MODULUS 3, REMAINDER 2 )
+   SERVER arrow_fdw
+   OPTIONS (file '/path/to/flineorder__p2.arrow');
+```
+
+Please don't forget `ANALYZE` on these tables to build table statistics and makes better query execution plan.
+```
+=# ANALYZE flineorder__p0;
+=# ANALYZE flineorder__p1;
+=# ANALYZE flineorder__p2;
+```
+
 # Metadata
 * Author: KaiGai Kohei <kaigai@heterodb.com>
-* Initial Date: 08-Jan-2020
+* Initial Date: 17-Jan-2020
 * Software version: PG-Strom v2.2
