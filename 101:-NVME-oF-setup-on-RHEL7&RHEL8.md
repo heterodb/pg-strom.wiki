@@ -80,5 +80,52 @@ Finally, link the network port above and the subsystem by `ln -sf`.
 
 That's all at NVME-oF target.
 
-# Setup NVME-oF Client (DB/GPU Server)
+# Setup NVME-oF Initiator (DB/GPU Server)
+
+## Package installation
+
+That is almost equivalent to the setup at NVME-oF Target, but configures to load `nvme-rdma`, not `nvmet-rdma`.
+
+Install the `nvme_strom` package from the SWDC of HeteroDB. It includes Linux kernel module to intermediate SSD-to-GPU P2P RDMA and patched `nvme-rdma` module.
+```
+# yum -y install nvme_strom
+```
+Install the `rdma-core` package, and confirm `mlx5_ib` module is successfully loaded.
+```
+# yum -y install rdma-core
+# lsmod | grep mlx5
+mlx5_ib               262895  0
+     :
+```
+Enables the configuration to load the `nvme-rdma` module on system startup time, and reconstruct the initramfs image of the Linux kernel.
+```
+# echo nvmet-rdma > /etc/modules-load.d/nvmet-rdma.conf
+# dracut -f
+```
+
+### Confirmation of nvme-rdma module
+```
+$ modinfo nvme-rdma
+filename:       /lib/modules/4.18.0-147.3.1.el8_1.x86_64/kernel/drivers/nvme/host/nvme-rdma.ko.xz
+license:        GPL v2
+rhelversion:    8.1
+srcversion:     646A9574A22B554393107CC
+depends:        rdma_cm,ib_core,nvme-core,nvme-fabrics
+intree:         Y
+name:           nvme_rdma
+vermagic:       4.18.0-147.3.1.el8_1.x86_64 SMP mod_unload modversions
+sig_id:         PKCS#7
+signer:         CentOS Linux kernel signing key
+sig_key:        4A:F6:3D:B1:8C:1F:4D:B9:68:D9:55:59:E3:B6:1F:9D:C5:2D:4C:5B
+   :                :
+```
+
+
+
+
+
+
+
+
+# Shutdown of NVME-oF drives
 
