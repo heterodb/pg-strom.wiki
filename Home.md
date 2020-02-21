@@ -6,8 +6,8 @@ This is center of the knowledge to administrate, optimize and develop PG-Strom f
 - ```0xx```: Official state from the code development team
 - ```1xx```: Notes of system setup/administration
 - ```2xx```: Notes of performance optimization
-- ```3xx```: Notes of PL/CUDA development
-- ```4xx```: Notes of known problems and workaround
+- ```3xx```: Notes of known problems and workaround
+- ```4xx```: reserved
 - ```5xx```: reserved
 - ```6xx```: reserved
 - ```7xx```: reserved
