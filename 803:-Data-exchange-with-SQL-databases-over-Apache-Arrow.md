@@ -137,7 +137,7 @@ Most of options are equivalent to `pg2arrow`, but only `-P` option (password for
 One functional restriction at `mysql2arrow`, but `pg2arrow` already supports, is handling of Enum data type in MySQL.
 `mysql2arrow` saves values of Enum data as non-dictionarized `Utf8` data, because `libmysqlclient` does not allow to run another queries to obtain the list of enumulated keys before completion of the primary query.
 
-## (Appendix) How `--append` mode works
+## (Appendix) How --append mode works
 
 ![apache arrow internal layout](images/803_apache_arrow_internal.png)
 
@@ -148,7 +148,49 @@ When `--append` option is supplied on `pg2arrow` or `mysql2arrow`, it adds new r
 
 ## Arrow_Fdw
 
+Arrow_Fdw is a foreign-data-wrapper driver provided as a part of PG-Strom.
+It allows to map Apache Arrow files on filesystem, as follows.
+```
+=# CREATE FOREIGN TABLE ft1 (
+       id int,
+       a int,
+       b float,
+       c text,
+       d timestamp
+   ) SERVER arrow_fdw
+     OPTIONS (file '/tmp/mytest.arrow');
+=# SELECT * FROM ft1 LIMIT 5;
+ id |  a   |        b         |                c                 |          d
+----+------+------------------+----------------------------------+---------------------
+  1 |  750 | 884.851090090746 | c4ca4238a0b923820dcc509a6f75849b | 2020-11-25 17:14:56
+  4 |  573 | 890.063600097812 | a87ff679a2f3e71d9181a67b7542122c | 2023-05-14 15:24:37
+  5 |  948 | 778.885924620035 | e4da3b7fbbce2345d7772b0674a318d5 | 2023-01-18 16:41:12
+  8 | -510 | 525.537846389011 | c9f0f895fb98ab9159f51fd0297e236d | 2021-07-22 04:12:52
+  9 | -658 | 698.654857789471 | 45c48cce2e2d7fbdea1afc51c7c6ad26 | 2021-08-13 23:38:11
+(5 rows)
+```
+Foreign table definition must be identical to the schema definition of the Apache Arrow file, specified by the `file` option. It is a bit messy task for human's operation.
 
+`IMPORT FOREIGN SCHEMA` command is another way for automatic configuration. It constructs foreign table definition according to the schema definition of the specified Apache Arrow file.
+The example below defines `ft2` foreign table at `public` schema based on the schema of `/tmp/mytest.arrow`.
+```
+=# IMPORT FOREIGN SCHEMA ft2
+     FROM SERVER arrow_fdw
+     INTO public
+  OPTIONS (file '/tmp/mytest.arrow');
+=# SELECT * FROM ft2 LIMIT 5;
+ id |  a   |        b         |                c                 |          d
+----+------+------------------+----------------------------------+---------------------
+  1 |  750 | 884.851090090746 | c4ca4238a0b923820dcc509a6f75849b | 2020-11-25 17:14:56
+  4 |  573 | 890.063600097812 | a87ff679a2f3e71d9181a67b7542122c | 2023-05-14 15:24:37
+  5 |  948 | 778.885924620035 | e4da3b7fbbce2345d7772b0674a318d5 | 2023-01-18 16:41:12
+  8 | -510 | 525.537846389011 | c9f0f895fb98ab9159f51fd0297e236d | 2021-07-22 04:12:52
+  9 | -658 | 698.654857789471 | 45c48cce2e2d7fbdea1afc51c7c6ad26 | 2021-08-13 23:38:11
+(5 rows)
+```
+
+Of course arrow_fdw supports data accesses by CPU, on the other hand, the fastest way is combination of SSD-to-GPU Direct SQL and columnar data store by arrow_fdw.
+If and when Apache Arrow files are stored on the NVME-SSD drives with supported filesystem (Ext4) and GPU supports GPUDirect RDMA (some of Tesla models), PG-Strom can choose SSD-to-GPU Direct SQL for execution of WHERE/JOIN/GROUP BY.
 
 # Metadata
 
