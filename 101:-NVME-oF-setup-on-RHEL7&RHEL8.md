@@ -171,7 +171,7 @@ Once NVME-oF devices are connected, you can operate the drives as if local disks
 
 * Makes md-raid0 volume
 ```
-# -C /dev/md0 -c128 -l0 -n4 /dev/nvme0n?p1
+# mdadm -C /dev/md0 -c128 -l0 -n4 /dev/nvme0n?p1
 # mdadm --detail --scan > /etc/mdadm.conf
 ```
 
