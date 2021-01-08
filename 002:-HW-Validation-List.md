@@ -63,6 +63,7 @@ This section shows a list of complete systems which we have validated.
     - PostgreSQL v9.6.x
     - PostgreSQL v10.x
     - PostgreSQL v11.x
+    - PostgreSQL v12.x
 
 # FYI: NVMe-SSD models which we had run
 
