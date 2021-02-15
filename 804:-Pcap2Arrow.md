@@ -200,3 +200,157 @@ Regarding of the IPv6 options, they commonly have the next protocol code at the 
 
 # Example
 
+### List network interfaces
+
+```
+$ ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc mq state UP group default qlen 1000
+    link/ether 1c:34:da:76:bb:8e brd ff:ff:ff:ff:ff:ff
+    inet 192.168.55.106/24 brd 192.168.55.255 scope global noprefixroute ens3
+       valid_lft forever preferred_lft forever
+3: eno1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    link/ether 00:25:90:5e:d0:66 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.77.106/24 brd 192.168.77.255 scope global noprefixroute eno1
+       valid_lft forever preferred_lft forever
+    inet6 2405:6580:3501:1d00:5c4c:b395:c5d4:8249/64 scope global dynamic noprefixroute
+       valid_lft 2591929sec preferred_lft 604729sec
+    inet6 fe80::4ef1:6a57:e0b9:a548/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever
+```
+
+### Try to capture ens3
+
+```
+$ sudo pcap2arrow -i ens3 -p tcp4,udp4,icmp4 -o /tmp/mytest.arrow --stat 2
+2021-02-15   <# Recv> <# Drop> <Total Sz> <# IPv4>  <# TCP>  <# UDP> <# ICMP>
+ 23:40:00          0        0         0B        0        0        0        0
+ 23:40:02         22        0      4617B       22       22        0        0
+ 23:40:04          0        0         0B        0        0        0        0
+ 23:40:06          8        0       660B        8        8        0        0
+^CStats total:
+Recv packets: 30
+Drop packets: 0
+Total bytes: 5277
+IPv4 packets: 30
+TCP packets: 30
+UDP packets: 0
+ICMP packets: 0
+
+$ ls -l /tmp/mytest.arrow
+-rw-r--r--. 1 root root 13830 Feb 15 23:40 /tmp/mytest.arrow
+```
+
+### Look at the capture data using PyArrow
+
+```
+$ python3
+Python 3.6.8 (default, Aug 24 2020, 17:57:11)
+[GCC 8.3.1 20191121 (Red Hat 8.3.1-5)] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import pyarrow as pa
+>>> X = pa.RecordBatchFileReader('/tmp/mytest.arrow')
+>>> X.schema
+timestamp: timestamp[us]
+dst_mac: fixed_size_binary[6]
+  -- field metadata --
+  pg_type: 'pg_catalog.macaddr'
+src_mac: fixed_size_binary[6]
+  -- field metadata --
+  pg_type: 'pg_catalog.macaddr'
+ether_type: uint16
+tos: uint8
+ip_length: uint16
+identifier: uint16
+fragment: uint16
+ttl: uint8
+ip_checksum: uint16
+src_addr: fixed_size_binary[4]
+  -- field metadata --
+  pg_type: 'pg_catalog.inet'
+dst_addr: fixed_size_binary[4]
+  -- field metadata --
+  pg_type: 'pg_catalog.inet'
+ip_options: binary
+protocol: uint8
+src_port: uint16
+dst_port: uint16
+seq_nr: uint32
+ack_nr: uint32
+tcp_flags: uint16
+window_sz: uint16
+tcp_checksum: uint16
+urgent_ptr: uint16
+tcp_options: binary
+segment_sz: uint16
+udp_checksum: uint16
+icmp_type: uint8
+icmp_code: uint8
+icmp_checksum: uint16
+payload: binary
+>>> X.num_record_batches
+1
+```
+
+The captured data (`/tmp/mytest.arrow`) has proper schema definition and 1 of record batch.
+
+```
+>>> Y = X.get_record_batch(0)
+>>> Y['dst_port']
+<pyarrow.lib.UInt16Array object at 0x7f6123abe828>
+[
+  22,
+  22,
+  22,
+  22,
+  22,
+  22,
+  22,
+  22,
+  22,
+  22,
+  ...
+  22,
+  22,
+  22,
+  22,
+  22,
+  22,
+  22,
+  22,
+  22,
+  22
+]
+>>> Y['ip_length']
+<pyarrow.lib.UInt16Array object at 0x7f612bb72888>
+[
+  704,
+  17408,
+  13312,
+  13312,
+  25600,
+  13312,
+  93,
+  88,
+  52,
+  52,
+  ...
+  96,
+  120,
+  15360,
+  52,
+  164,
+  28672,
+  52,
+  13312,
+  13312,
+  52
+]
+```
+
+During the above capture, I tried to connect the server using ssh, then several information (like, public keys) are exchanged between the server and client.
