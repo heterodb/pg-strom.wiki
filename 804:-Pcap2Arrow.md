@@ -77,8 +77,44 @@ OPTIONS:
   Copyright (C) 2020-2021 KaiGai Kohei <kaigai@kaigai.gr.jp>
 ```
 
+## Command line options
 
-
+* `-i|--input=DEVICE`
+    * `DEVICE` is the target name of the network interface device to be captured.
+    * This identifier is passed to `pfring_open` as is.
+* `--num-queues=N_QUEUES`
+    * Number of PF_Ring descriptor that is associated with in-kernel queue.
+    * Recommended to use multiple queues when you capture high-speed network packets; more than 10Gb.
+* `-o|--output=OUTFILE`
+    * `OUTFILE` is the Apache Arrow file to be written.
+    * It can contain the format pattern.
+* `-f|--force`
+    * It enables to overwrite the output files, if exists.
+* `--only-headers`
+    * It dropps payload portion of the network packets.
+* `--parallel-writes=N_FILES`
+    * It tries to open multiple output files simultaneously.
+    * In case of high-speed network capturing, contentions in the filesystem may lead the performance slowdown.
+* `--chunk-size=SIZE`
+    * It specifies the threshold to switch record-batch. The default value is 128MB.
+    * Note that it means `Pcap2Arrow` switches to the new record-batch if usage of the current record-batch exceeds this threhold. So, record-batch size often exceeds the `SIZE`.
+* `--direct-io`
+    * It enables to use `O_DIRECT` to write out record batches of Apache Arrow files.
+    * Due to the restriction of `O_DIRECT`, `Pcap2Arrow` aligns the record-batches on the 512bytes boundary.
+* `-l|--limit=LIMIT`
+    * It specifies the threshold to switch new output file. (Default is no threshold)
+* `-p|--proto=PROTO`
+    * It specifies the protocols to be considered in the schema definition of Apache Arrow.
+    * `PROTO` is comma separated list of the protocols below.
+    * Supported protocols are: `tcp4,udp4,icmp4,ipv4,tcp6,udp6,icmp6,ipv6`. `ipv4` and `ipv6` are automatically turned out when any of transport protocols are enabled.
+* `-r|--rule=RULE`
+    * `RULE` is [BPF (Berkeley Packet Filter)](https://en.wikipedia.org/wiki/Berkeley_Packet_Filter) string, to be applied on `pfring_set_bpf_filter()` as is.
+* `-s|--stat=INTERVAL`
+    * If specified, `Pcap2Arrow` prints packet capture statistics per interval.
+* `-t|--threads=N_THREADS`
+    * It specifies the number of worker threads (Pcap + I/O).
+* `--pcap-threads=N_THREADS`
+    * It specifies the maximum number of Pcap threads.
 
 # Schema Definition
 
