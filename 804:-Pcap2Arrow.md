@@ -118,40 +118,83 @@ OPTIONS:
 
 # Schema Definition
 
-|Field Name|Data Type      |Type Option|Memo|
-|:---------|:--------------|:----------|:---|
-|timestamp |Timestamp      |unit=us    |timestamp when packet is captured|
-|dst_mac   |FixedSizeBinary|width=6    |destination MAC address|
-|src_mac   |FixedSizeBinary|width=6    |source MAC address|
-|ether_type|Uint16         |           |[EtherType](https://en.wikipedia.org/wiki/EtherType); IPv4=`0x0800`, IPv6=`0x86dd`|
+|Field Name|Data Type               |Memo|
+|:---------|:-----------------------|:---|
+|timestamp |Timestamp(unit=us)      |timestamp when packet is captured|
+|dst_mac   |FixedSizeBinary(width=6)|destination MAC address|
+|src_mac   |FixedSizeBinary(width=6)|source MAC address|
+|ether_type|Uint16                  |[EtherType](https://en.wikipedia.org/wiki/EtherType); IPv4=`0x0800`, IPv6=`0x86dd`|
 
-### Fields if IPv4 is available
+### Fields if [IPv4](https://en.wikipedia.org/wiki/IPv4#Packet_structure) is available
 
-|Field Name |Data Type      |Type Option|Memo|
-|:----------|:--------------|:----------|:---|
-|tos        |Uint8          |           |Type of Service field.|
-|ip_length  |Uint16         |           |Length of IP packet including the header portion.|
-|identifier |Uint16         |           |Identifier of the IP packet assigned by the source.|
-|fragment   |Uint16         |           |Fragment offset; including the flag bits (3-bits).|
-|ttl        |Uint8          |           |Time to Live|
-|protocol   |Uint8          |           |[IP protocol number](https://en.wikipedia.org/wiki/List_of_IP_protocol_numbers) of the payload. If IPv6 is enabled, it also stores the protocol number here.|
-|ip_checksum|Uint16         |           |IP header checksum.|
-|src_addr   |FixedSizeBinary|width=4    |Source IP address.|
-|dst_addr   |FixedSizeBinary|width=4    |Destination IP address.|
-|ip_options |Binary         |           |variable length IP options, if any|
+|Field Name |Data Type               |Memo|
+|:----------|:-----------------------|:---|
+|tos        |Uint8                   |Type of Service field.|
+|ip_length  |Uint16                  |Length of IP packet including the header portion.|
+|identifier |Uint16                  |Identifier of the IP packet assigned by the source.|
+|fragment   |Uint16                  |Fragment offset; including the flag bits (3-bits).|
+|ttl        |Uint8                   |Time to Live|
+|ip_checksum|Uint16                  |IP header checksum.|
+|src_addr   |FixedSizeBinary(width=4)|Source IP address.|
+|dst_addr   |FixedSizeBinary(width=4)|Destination IP address.|
+|ip_options |Binary                  |variable length IP options, if any|
 
-### Fields if IPv6 is available
+### Fields if [IPv6](https://en.wikipedia.org/wiki/IPv6_packet#Fixed_header) is available
 
-|Field Name |Data Type      |Type Option|Memo|
-|:----------|:--------------|:----------|:---|
-|traffic_class|Uint8||
-|flow_label|Uint32|
-|hop_limit|
-|src_addr6|FixedSizeBinary|width=16||
-|dst_addr6|FixedSizeBinary|width=16||
-|ip6_options|List<Struct(Uint8,Binary)>|||
+|Field Name |Data Type                 |Memo|
+|:----------|:-------------------------|:---|
+|traffic_class|Uint8                   |IPv6 Traffic class|
+|flow_label|Uint32                     |Flow label|
+|hop_limit|Uint8                       |Hop limit|
+|src_addr6|FixedSizeBinary(width=16)   |Source IPv6 Address|
+|dst_addr6|FixedSizeBinary(width=16)   |Destination IPv6 Address|
+|ip6_options|List<Struct(Uint8,Binary)>|Array of (Protocol number, IPv6 option)<br>Right now, [Hop-by-Hop](https://tools.ietf.org/html/rfc8200#section-4.3) (0), [Routing](https://tools.ietf.org/html/rfc8200#section-4.4) (43), [Fragment](https://tools.ietf.org/html/rfc8200#section-4.5) (44), IPsec [Authentication Header](https://tools.ietf.org/html/rfc4302#section-2)(51), [Destination Options](https://tools.ietf.org/html/rfc8200#section-4.6) (60), [Mobility](https://tools.ietf.org/html/rfc3775#section-6.1) (135), [Host Identity Protocol](https://tools.ietf.org/html/rfc7401#section-5.1) (139), [Shim6 Protocol](https://tools.ietf.org/html/rfc5533#section-5) (140) are supported.|
 
+### Fields if either IPv4 or IPv6 are available
 
+|Field Name |Data Type|Memo|
+|:----------|:--------|:---|
+|protocol   |Uint8    |[IP protocol number](https://en.wikipedia.org/wiki/List_of_IP_protocol_numbers) of the payload.|
+
+### Fields if TCP or UDP are available
+
+|Field Name |Data Type|Memo|
+|:----------|:--------|:---|
+|src_port   |Uint16   |Source port number|
+|dst_port   |Uint16   |Destination port number|
+
+### Fields if [TCP](https://en.wikipedia.org/wiki/Transmission_Control_Protocol#TCP_segment_structure) is available
+
+|Field Name |Data Type|Memo|
+|:----------|:--------|:---|
+|seq_nr     |Uint32   |Sequence number|
+|ack_nr     |Uint32   |Acknowledgment number (if ACK set)|
+|tcp_flags  |Uint16   |TCP flags<br> `FIN=0x0001`, `SYN=0x0002`, `RST=0x0004`,`PSH=0x0008`,`ACK=0x0010`,`URG=0x0020`,`ECE=0x0040`,`CWR=0x0080`,`NS=0x0x0100`|
+|window_sz  |Uint16   |TCP window size|
+|tcp_checksum|Uint16  |TCP checksum|
+|urgent_ptr |Uint16   |Urgent pointer (if URG set)|
+|tcp_options|Binary   |TCP options|
+
+### Fields if [UDP](https://en.wikipedia.org/wiki/User_Datagram_Protocol#UDP_datagram_structure) is available
+
+|Field Name |Data Type|Memo|
+|:----------|:--------|:---|
+|segment_sz |Uint16   |Length of UDP portion (header+payload)|
+|udp_checksum|Uint16  |UDP checksum|
+
+### Fields if [ICMP](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Datagram_structure) is available
+
+|Field Name |Data Type|Memo|
+|:----------|:--------|:---|
+|icmp_type  |Uint8    |[ICMP Type](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages)|
+|icmp_code  |Uint8    |[ICMP Subtype](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages)|
+|icmp_checksum|Uint16 |ICMP checksum|
+
+### Fields if Payload is available
+
+|Field Name |Data Type|Memo|
+|:----------|:--------|:---|
+|payload    |Binary   |Payload of the packet. If L3 is known protocol (tcp,udp or icmp), it is L3 payload. Elsewhere, L2 payload.|
 
 # Example
 
