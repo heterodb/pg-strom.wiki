@@ -118,9 +118,38 @@ OPTIONS:
 
 # Schema Definition
 
+|Field Name|Data Type      |Type Option|Memo|
+|:---------|:--------------|:----------|:---|
+|timestamp |Timestamp      |unit=us    |timestamp when packet is captured|
+|dst_mac   |FixedSizeBinary|width=6    |destination MAC address|
+|src_mac   |FixedSizeBinary|width=6    |source MAC address|
+|ether_type|Uint16         |           |[EtherType](https://en.wikipedia.org/wiki/EtherType); IPv4=`0x0800`, IPv6=`0x86dd`|
 
+### Fields if IPv4 is available
 
+|Field Name |Data Type      |Type Option|Memo|
+|:----------|:--------------|:----------|:---|
+|tos        |Uint8          |           |Type of Service field.|
+|ip_length  |Uint16         |           |Length of IP packet including the header portion.|
+|identifier |Uint16         |           |Identifier of the IP packet assigned by the source.|
+|fragment   |Uint16         |           |Fragment offset; including the flag bits (3-bits).|
+|ttl        |Uint8          |           |Time to Live|
+|protocol   |Uint8          |           |[IP protocol number](https://en.wikipedia.org/wiki/List_of_IP_protocol_numbers) of the payload. If IPv6 is enabled, it also stores the protocol number here.|
+|ip_checksum|Uint16         |           |IP header checksum.|
+|src_addr   |FixedSizeBinary|width=4    |Source IP address.|
+|dst_addr   |FixedSizeBinary|width=4    |Destination IP address.|
+|ip_options |Binary         |           |variable length IP options, if any|
 
+### Fields if IPv6 is available
+
+|Field Name |Data Type      |Type Option|Memo|
+|:----------|:--------------|:----------|:---|
+|traffic_class|Uint8||
+|flow_label|Uint32|
+|hop_limit|
+|src_addr6|FixedSizeBinary|width=16||
+|dst_addr6|FixedSizeBinary|width=16||
+|ip6_options|List<Struct(Uint8,Binary)>|||
 
 
 
