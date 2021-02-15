@@ -150,6 +150,8 @@ OPTIONS:
 |dst_addr6|FixedSizeBinary(width=16)   |Destination IPv6 Address|
 |ip6_options|List<Struct(Uint8,Binary)>|Array of (Protocol number, IPv6 option)<br>Right now, [Hop-by-Hop](https://tools.ietf.org/html/rfc8200#section-4.3) (0), [Routing](https://tools.ietf.org/html/rfc8200#section-4.4) (43), [Fragment](https://tools.ietf.org/html/rfc8200#section-4.5) (44), IPsec [Authentication Header](https://tools.ietf.org/html/rfc4302#section-2)(51), [Destination Options](https://tools.ietf.org/html/rfc8200#section-4.6) (60), [Mobility](https://tools.ietf.org/html/rfc3775#section-6.1) (135), [Host Identity Protocol](https://tools.ietf.org/html/rfc7401#section-5.1) (139), [Shim6 Protocol](https://tools.ietf.org/html/rfc5533#section-5) (140) are supported.|
 
+Regarding of the IPv6 options, they commonly have the next protocol code at the first octet and the option length at the second octet. `ip6_options` stores a pair of its protocol code and the variable length binary except for the first two octet, as an array of `Struct(Uint8,Binary)`.
+
 ### Fields if either IPv4 or IPv6 are available
 
 |Field Name |Data Type|Memo|
