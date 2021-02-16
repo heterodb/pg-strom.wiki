@@ -181,7 +181,7 @@ Regarding of the IPv6 options, they commonly have the next protocol code at the 
 
 |Field Name |Data Type|Memo|
 |:----------|:--------|:---|
-|segment_sz |Uint16   |Length of UDP portion (header+payload)|
+|udp_length |Uint16   |Length of UDP portion (header+payload)|
 |udp_checksum|Uint16  |UDP checksum|
 
 ### Fields if [ICMP](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Datagram_structure) is available
