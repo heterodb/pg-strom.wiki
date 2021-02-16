@@ -41,7 +41,7 @@ usage: pcap2arrow [OPTIONS] [<pcap files>...]
 OPTIONS:
   -i|--input=DEVICE
        specifies a network device to capture packet.
-     --num-queues=<N_QUEUE> : num of PF-RING queues.
+     --num-queues=N_QUEUE : num of PF-RING queues.
   -o|--output=<output file; with format>
        filename format can contains:         %i : interface name
          %Y : year in 4-digits
@@ -57,64 +57,40 @@ OPTIONS:
      --only-headers: disables capture of payload
      --parallel-write=N_FILES
        opens multiple output files simultaneously (default: 1)
-     --chunk-size=<SIZE> : size of record batch (default: 128MB)
+     --chunk-size=SIZE : size of record batch (default: 128MB)
      --direct-io : enables O_DIRECT for write-i/o
-  -l|--limit=<LIMIT> : (default: no limit)
-  -p|--protocol=<PROTO>
-       <PROTO> is a comma separated string contains
+  -l|--limit=LIMIT : (default: no limit)
+  -p|--protocol=PROTO
+       PROTO is a comma separated string contains
        the following tokens:
          tcp4, udp4, icmp4, ipv4, tcp6, udp6, icmp6, ipv66
        (default: 'tcp4,udp4,icmp4')
-  -r|--rule=<RULE> : packet filtering rules
+     --deserialized-options:
+        write out IP/TCP options as array of composite type
+  -r|--rule=RULE : packet filtering rules
        (default: none; valid only capturing mode)
-  -s|--stat[=INTERVAL]
+  -s|--stat=INTERVAL
        enables to print statistics per INTERVAL
-  -t|--threads=<NUM of threads>
-     --pcap-threads=<NUM of threads>
+  -t|--threads=N_THREADS
+     --pcap-threads=N_THREADS
   -h|--help    : shows this message
 
   Copyright (C) 2020-2021 HeteroDB,Inc <contact@heterodb.com>
   Copyright (C) 2020-2021 KaiGai Kohei <kaigai@kaigai.gr.jp>
 ```
 
-## Command line options
+## Examples
 
-* `-i|--input=DEVICE`
-    * `DEVICE` is the target name of the network interface device to be captured.
-    * This identifier is passed to `pfring_open` as is.
-* `--num-queues=N_QUEUES`
-    * Number of PF_Ring descriptor that is associated with in-kernel queue.
-    * Recommended to use multiple queues when you capture high-speed network packets; more than 10Gb.
-* `-o|--output=OUTFILE`
-    * `OUTFILE` is the Apache Arrow file to be written.
-    * It can contain the format pattern.
-* `-f|--force`
-    * It enables to overwrite the output files, if exists.
-* `--only-headers`
-    * It dropps payload portion of the network packets.
-* `--parallel-writes=N_FILES`
-    * It tries to open multiple output files simultaneously.
-    * In case of high-speed network capturing, contentions in the filesystem may lead the performance slowdown.
-* `--chunk-size=SIZE`
-    * It specifies the threshold to switch record-batch. The default value is 128MB.
-    * Note that it means `Pcap2Arrow` switches to the new record-batch if usage of the current record-batch exceeds this threhold. So, record-batch size often exceeds the `SIZE`.
-* `--direct-io`
-    * It enables to use `O_DIRECT` to write out record batches of Apache Arrow files.
-    * Due to the restriction of `O_DIRECT`, `Pcap2Arrow` aligns the record-batches on the 512bytes boundary.
-* `-l|--limit=LIMIT`
-    * It specifies the threshold to switch new output file. (Default is no threshold)
-* `-p|--proto=PROTO`
-    * It specifies the protocols to be considered in the schema definition of Apache Arrow.
-    * `PROTO` is comma separated list of the protocols below.
-    * Supported protocols are: `tcp4,udp4,icmp4,ipv4,tcp6,udp6,icmp6,ipv6`. `ipv4` and `ipv6` are automatically turned out when any of transport protocols are enabled.
-* `-r|--rule=RULE`
-    * `RULE` is [BPF (Berkeley Packet Filter)](https://en.wikipedia.org/wiki/Berkeley_Packet_Filter) string, to be applied on `pfring_set_bpf_filter()` as is.
-* `-s|--stat=INTERVAL`
-    * If specified, `Pcap2Arrow` prints packet capture statistics per interval.
-* `-t|--threads=N_THREADS`
-    * It specifies the number of worker threads (Pcap + I/O).
-* `--pcap-threads=N_THREADS`
-    * It specifies the maximum number of Pcap threads.
+* Capture from `ens3`, then write out packets to `/tmp/mytest.arrow` (overwrite if exists) with schema definition of TCP and UDP on IPv4
+    * `$ sudo ./pcap2arrow -i ens3 -f -o /tmp/mytest.arrow -p tcp4,udp4`
+* In addition to the above, captures only TCP-SYN packet to the port-22; filtered out by the kernel module (not application).
+    * `$ sudo ./pcap2arrow -i ens3 -f -o /tmp/mytest.arrow -p tcp4,udp4 --rule '(tcp[13] & 2 != 0) and tcp dst port 22'`
+* In addition to the above, write out only headers. All the payload portion shall be dropped.
+    * `$ sudo ./pcap2arrow -i ens3 -f -o /tmp/mytest.arrow -p tcp4,udp4 --only-headers --rule '(tcp[13] & 2 != 0) and tcp dst port 22'`
+* In addition to the first example, it shows statistics per 2 second interval.
+    * `$ sudo ./pcap2arrow -i ens3 -f -o /tmp/mytest.arrow -p tcp4,udp4 --stat 2`
+* In addition to the above, use `O_DIRECT` mode for faster write I/O. (Large memory buffer, NVME-SSD grade storage, and more than 10 CPU threads are recommended)
+    * `$ sudo ./pcap2arrow -i ens3 -f -o /tmp/mytest.arrow -p tcp4,udp4 --stat 2 --direct-io`
 
 # Schema Definition
 
@@ -137,20 +113,18 @@ OPTIONS:
 |ip_checksum|Uint16                  |IP header checksum.|
 |src_addr   |FixedSizeBinary(width=4)|Source IP address.|
 |dst_addr   |FixedSizeBinary(width=4)|Destination IP address.|
-|ip_options |Binary                  |variable length IP options, if any|
+|ip_options |_OptionItems_           |variable length IP options, if any. Data type depends on `--composite-options`.<br>Look at the complete list of IPv4 options [here](https://www.iana.org/assignments/ip-parameters/ip-parameters.xhtml).|
 
 ### Fields if [IPv6](https://en.wikipedia.org/wiki/IPv6_packet#Fixed_header) is available
 
-|Field Name |Data Type                 |Memo|
-|:----------|:-------------------------|:---|
-|traffic_class|Uint8                   |IPv6 Traffic class|
-|flow_label|Uint32                     |Flow label|
-|hop_limit|Uint8                       |Hop limit|
-|src_addr6|FixedSizeBinary(width=16)   |Source IPv6 Address|
-|dst_addr6|FixedSizeBinary(width=16)   |Destination IPv6 Address|
-|ip6_options|List<Struct(Uint8,Binary)>|Array of (Protocol number, IPv6 option)<br>Right now, [Hop-by-Hop](https://tools.ietf.org/html/rfc8200#section-4.3) (0), [Routing](https://tools.ietf.org/html/rfc8200#section-4.4) (43), [Fragment](https://tools.ietf.org/html/rfc8200#section-4.5) (44), IPsec [Authentication Header](https://tools.ietf.org/html/rfc4302#section-2)(51), [Destination Options](https://tools.ietf.org/html/rfc8200#section-4.6) (60), [Mobility](https://tools.ietf.org/html/rfc3775#section-6.1) (135), [Host Identity Protocol](https://tools.ietf.org/html/rfc7401#section-5.1) (139), [Shim6 Protocol](https://tools.ietf.org/html/rfc5533#section-5) (140) are supported.|
-
-Regarding of the IPv6 options, they commonly have the next protocol code at the first octet and the option length at the second octet. `ip6_options` stores a pair of its protocol code and the variable length binary except for the first two octet, as an array of `Struct(Uint8,Binary)`.
+|Field Name |Data Type              |Memo|
+|:----------|:----------------------|:---|
+|traffic_class|Uint8                |IPv6 Traffic class|
+|flow_label|Uint32                  |Flow label|
+|hop_limit|Uint8                    |Hop limit|
+|src_addr6|FixedSizeBinary(width=16)|Source IPv6 Address|
+|dst_addr6|FixedSizeBinary(width=16)|Destination IPv6 Address|
+|ip6_options|_OptionItems_          |variable length IPv6 options, if any. Data type depends on `--composite-options`.<br>Look at the complete list of IPv6 options [here](https://www.iana.org/assignments/ipv6-parameters/ipv6-parameters.xhtml).|
 
 ### Fields if either IPv4 or IPv6 are available
 
@@ -167,15 +141,15 @@ Regarding of the IPv6 options, they commonly have the next protocol code at the 
 
 ### Fields if [TCP](https://en.wikipedia.org/wiki/Transmission_Control_Protocol#TCP_segment_structure) is available
 
-|Field Name |Data Type|Memo|
-|:----------|:--------|:---|
-|seq_nr     |Uint32   |Sequence number|
-|ack_nr     |Uint32   |Acknowledgment number (if ACK set)|
-|tcp_flags  |Uint16   |TCP flags<br> `FIN=0x0001`, `SYN=0x0002`, `RST=0x0004`,`PSH=0x0008`,`ACK=0x0010`,`URG=0x0020`,`ECE=0x0040`,`CWR=0x0080`,`NS=0x0x0100`|
-|window_sz  |Uint16   |TCP window size|
-|tcp_checksum|Uint16  |TCP checksum|
-|urgent_ptr |Uint16   |Urgent pointer (if URG set)|
-|tcp_options|Binary   |TCP options|
+|Field Name |Data Type    |Memo|
+|:----------|:------------|:---|
+|seq_nr     |Uint32       |Sequence number|
+|ack_nr     |Uint32       |Acknowledgment number (if ACK set)|
+|tcp_flags  |Uint16       |TCP flags<br> `FIN=0x0001`, `SYN=0x0002`, `RST=0x0004`,`PSH=0x0008`,`ACK=0x0010`,`URG=0x0020`,`ECE=0x0040`,`CWR=0x0080`,`NS=0x0x0100`|
+|window_sz  |Uint16       |TCP window size|
+|tcp_checksum|Uint16      |TCP checksum|
+|urgent_ptr |Uint16       |Urgent pointer (if URG set)|
+|tcp_options|_OptionItems_|TCP options|
 
 ### Fields if [UDP](https://en.wikipedia.org/wiki/User_Datagram_Protocol#UDP_datagram_structure) is available
 
@@ -197,6 +171,22 @@ Regarding of the IPv6 options, they commonly have the next protocol code at the 
 |Field Name |Data Type|Memo|
 |:----------|:--------|:---|
 |payload    |Binary   |Payload of the packet. If L3 is known protocol (tcp,udp or icmp), it is L3 payload. Elsewhere, L2 payload.|
+
+### IPv4/IPv6/TCP options, if `--composite-options` is given
+
+When `--composite-options` is given, `Pcap2Arrow` writes out IPv4/IPv6/TCP options field, that can contains multiple sub-fields, as an array of composite values with `(Uint8,Binary)`.
+
+The sub-fields in IPv4 and TCP option have its sub-field type at the first octet, and length of the sub-field at the second octet, then various length sub-field's payload follows. It shall be structured to a pair of composite value: `(Uint8 option_type, Binary option_data)`, and `xxx_options` field packs them as an array of the composite values if packet contains any options.
+
+The sub-fields in TPv6 options is designed like as a single-linked list. The fixed-length portion of IPv6 header contains identifier of the `next` sub-field that follows the fixed-length portion. IPv6 header can contains the following options fields, and their layouts are described at the following links.
+* [Hop-by-Hop](https://tools.ietf.org/html/rfc8200#section-4.3) (type=0)
+* [Routing](https://tools.ietf.org/html/rfc8200#section-4.4) (type=43)
+* [Fragment](https://tools.ietf.org/html/rfc8200#section-4.5) (type=44)
+* IPsec [Authentication Header](https://tools.ietf.org/html/rfc4302#section-2)(type=51)
+* [Destination Options](https://tools.ietf.org/html/rfc8200#section-4.6) (type=60)
+* [Mobility](https://tools.ietf.org/html/rfc3775#section-6.1) (type=135)
+* [Host Identity Protocol](https://tools.ietf.org/html/rfc7401#section-5.1) (type=139)
+* [Shim6 Protocol](https://tools.ietf.org/html/rfc5533#section-5) (type=140)
 
 # Example
 
@@ -224,26 +214,26 @@ $ ip a
        valid_lft forever preferred_lft forever
 ```
 
-### Try to capture ens3
+### Try to capture ens3, with schema definition for TPC/IPv4
 
 ```
-$ sudo pcap2arrow -i ens3 -p tcp4,udp4,icmp4 -o /tmp/mytest.arrow --stat 2
-2021-02-15   <# Recv> <# Drop> <Total Sz> <# IPv4>  <# TCP>  <# UDP> <# ICMP>
- 23:40:00          0        0         0B        0        0        0        0
- 23:40:02         22        0      4617B       22       22        0        0
- 23:40:04          0        0         0B        0        0        0        0
- 23:40:06          8        0       660B        8        8        0        0
+$ sudo pcap2arrow -i ens3 -p tcp4 -o /tmp/mytest.arrow --stat 2 --composite-options
+2021-02-16   <# Recv> <# Drop> <Total Sz> <# IPv4>  <# TCP>
+ 16:01:16          0        0         0B        0        0
+ 16:01:18         26        0      4953B       26       26
+ 16:01:20         18        0      1404B       18       18
+ 16:01:22         16        0      1236B       16       16
+ 16:01:24          9        0       702B        9        9
+ 16:01:26         29        0      5211B       29       29
+ 16:01:28          8        0       660B        8        8
 ^CStats total:
-Recv packets: 30
+Recv packets: 106
 Drop packets: 0
-Total bytes: 5277
-IPv4 packets: 30
-TCP packets: 30
-UDP packets: 0
-ICMP packets: 0
-
+Total bytes: 14166
+IPv4 packets: 106
+TCP packets: 106
 $ ls -l /tmp/mytest.arrow
--rw-r--r--. 1 root root 13830 Feb 15 23:40 /tmp/mytest.arrow
+-rw-r--r--. 1 root root 25190 Feb 16 16:01 /tmp/mytest.arrow
 ```
 
 ### Look at the capture data using PyArrow
@@ -276,7 +266,10 @@ src_addr: fixed_size_binary[4]
 dst_addr: fixed_size_binary[4]
   -- field metadata --
   pg_type: 'pg_catalog.inet'
-ip_options: binary
+ip_options: list<__ip_options: struct<opt_code: uint8, opt_data: binary>>
+  child 0, __ip_options: struct<opt_code: uint8, opt_data: binary>
+      child 0, opt_code: uint8
+      child 1, opt_data: binary
 protocol: uint8
 src_port: uint16
 dst_port: uint16
@@ -286,71 +279,31 @@ tcp_flags: uint16
 window_sz: uint16
 tcp_checksum: uint16
 urgent_ptr: uint16
-tcp_options: binary
-segment_sz: uint16
-udp_checksum: uint16
-icmp_type: uint8
-icmp_code: uint8
-icmp_checksum: uint16
+tcp_options: list<__tcp_options: struct<opt_code: uint8, opt_data: binary>>
+  child 0, __tcp_options: struct<opt_code: uint8, opt_data: binary>
+      child 0, opt_code: uint8
+      child 1, opt_data: binary
 payload: binary
 >>> X.num_record_batches
 1
 ```
-
-The captured data (`/tmp/mytest.arrow`) has proper schema definition and 1 of record batch.
+It looks the captured data (`/tmp/mytest.arrow`) has proper schema definition and 1 record batch.
 
 ```
->>> Y = X.get_record_batch(0)
->>> Y['dst_port']
-<pyarrow.lib.UInt16Array object at 0x7f6123abe828>
-[
-  22,
-  22,
-  22,
-  22,
-  22,
-  22,
-  22,
-  22,
-  22,
-  22,
-  ...
-  22,
-  22,
-  22,
-  22,
-  22,
-  22,
-  22,
-  22,
-  22,
-  22
-]
->>> Y['ip_length']
-<pyarrow.lib.UInt16Array object at 0x7f612bb72888>
-[
-  704,
-  17408,
-  13312,
-  13312,
-  25600,
-  13312,
-  93,
-  88,
-  52,
-  52,
-  ...
-  96,
-  120,
-  15360,
-  52,
-  164,
-  28672,
-  52,
-  13312,
-  13312,
-  52
-]
-```
+>>> X.get_record_batch(0).to_pandas()
+                     timestamp                dst_mac             src_mac  ...  urgent_ptr                                        tcp_options                                            payload
+0   2021-02-16 07:01:17.410903  b'\x1c4\xdav\xbb\x8e'  b'\x1c4\xdavF\x98'  ...           0  [{'opt_code': 8, 'opt_data': b'i#\xb4\xc3\x17\...  b'\xefW\xb4\xba\x8a.\xc3\x19\xde0\xdePKY0\xc9\...
+1   2021-02-16 07:01:23.620916  b'\x1c4\xdav\xbb\x8e'  b'\x1c4\xdavF\x98'  ...           0                                               None  b'\x81f\x00\x16f\xda\x00\x1bV\xd7\xfd\xf8\x80\...
+2   2021-02-16 07:01:23.621060  b'\x1c4\xdav\xbb\x8e'  b'\x1c4\xdavF\x98'  ...           0                                               None  b'\x81f\x00\x16f\xda\x00\x1bV\xd7\xfeh\x80\x10...
+3   2021-02-16 07:01:25.988754  b'\x1c4\xdav\xbb\x8e'  b'\x1c4\xdavF\x98'  ...           0                                               None  b'\x81h\x00\x16||\x86\x19\xdb0L\x8b\x80\x10\x0...
+4   2021-02-16 07:01:21.475102  b'\x1c4\xdav\xbb\x8e'  b'\x1c4\xdavF\x98'  ...           0                                               None  b'\x81f\x00\x16f\xd9\xff\x8bV\xd7\xf3p\x80\x10...
+..                         ...                    ...                 ...  ...         ...                                                ...                                                ...
+101 2021-02-16 07:01:26.055332  b'\x1c4\xdav\xbb\x8e'  b'\x1c4\xdavF\x98'  ...           0  [{'opt_code': 8, 'opt_data': b'i#\xd6\x87\x17\...  b'+\x8a\x05\r\xb4\x98-B>f\x92\xf1G\xacW%)_\xbd...
+102 2021-02-16 07:01:26.104838  b'\x1c4\xdav\xbb\x8e'  b'\x1c4\xdavF\x98'  ...           0                                               None  b'\x81h\x00\x16||\x8b\t\xdb0Q\xbb\x80\x10\x01\...
+103 2021-02-16 07:01:26.141834  b'\x1c4\xdav\xbb\x8e'  b'\x1c4\xdavF\x98'  ...           0                                               None  b'\x81h\x00\x16||\x8c\xc5\xdb0SC\x80\x10\x01\x...
+104 2021-02-16 07:01:26.669692  b'\x1c4\xdav\xbb\x8e'  b'\x1c4\xdavF\x98'  ...           0  [{'opt_code': 8, 'opt_data': b'i#\xd8\xed\x17\...  b"\x8e90\xc9\x83\x108z\xe0||\xac'\x8a\xdaY\x92...
+105 2021-02-16 07:01:17.341717  b'\x1c4\xdav\xbb\x8e'  b'\x1c4\xdavF\x98'  ...           0  [{'opt_code': 8, 'opt_data': b'i#\xb4}\x17\x11...  b'\x00\x00\x05L\x05\x14\xa8U\\\x1bA\x0c\xbfD_\...
 
-During the above capture, I tried to connect the server using ssh, then several information (like, public keys) are exchanged between the server and client.
+[106 rows x 24 columns]
+```
+Once it is transformed to usual data frame, you can search, analyze and summary the captured data using your familier tools, like PostgreSQL or Python.
