@@ -63,10 +63,10 @@ OPTIONS:
   -p|--protocol=PROTO
        PROTO is a comma separated string contains
        the following tokens:
-         tcp4, udp4, icmp4, ipv4, tcp6, udp6, icmp6, ipv66
+         tcp4, udp4, icmp4, ipv4, tcp6, udp6, icmp6, ipv6
        (default: 'tcp4,udp4,icmp4')
-     --deserialized-options:
-        write out IP/TCP options as array of composite type
+     --composite-options:
+        write out IPv4,IPv6 and TCP options as an array of composite values
   -r|--rule=RULE : packet filtering rules
        (default: none; valid only capturing mode)
   -s|--stat=INTERVAL
