@@ -11,7 +11,7 @@ Apache Arrow is a column-oriented data format designed for analytics workloads, 
 * Designed to maximize the capability of multi-core CPUs with multi-threading.
 * Capable to capture up to 100Gb traffic (depending on your hardware).
 * Support of structured schema for TCP,UDP,ICMP on IPv4/IPv6 for each.
-* No need to import the captured data to database systemc, just file copying.
+* No need to import the captured data to database systems, just file copying.
 
 # Installation
 
