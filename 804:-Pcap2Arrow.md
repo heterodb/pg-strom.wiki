@@ -91,6 +91,8 @@ OPTIONS:
     * `$ sudo ./pcap2arrow -i ens3 -f -o /tmp/mytest.arrow -p tcp4,udp4 --stat 2`
 * In addition to the above, use `O_DIRECT` mode for faster write I/O. (Large memory buffer, NVME-SSD grade storage, and more than 10 CPU threads are recommended)
     * `$ sudo ./pcap2arrow -i ens3 -f -o /tmp/mytest.arrow -p tcp4,udp4 --stat 2 --direct-io`
+* Convert the preliminary captured PCAP files. Multiple input PCAP files are consolidated to the single output specified by `-o FILENAME`.
+    * `./pcap2arrow -f -o /tmp/mytest.arrow ~/pcaps/20210216_mynetwork.*.pcap`
 
 # Schema Definition
 
@@ -307,3 +309,9 @@ It looks the captured data (`/tmp/mytest.arrow`) has proper schema definition an
 [106 rows x 24 columns]
 ```
 Once it is transformed to usual data frame, you can search, analyze and summary the captured data using your familier tools, like PostgreSQL or Python.
+
+# About this note
+* Author: KaiGai Kohei
+* Last Update: 17th-Feb-2021
+* Change Logs:
+    * Initial revision (17th-Feb-2021)
