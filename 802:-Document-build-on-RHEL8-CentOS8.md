@@ -9,7 +9,7 @@ PG-Strom manages its documentation source using **markdown** format. [Mkdocs](ht
 `mkdocs` is implemented using Python, and it has own packaging mechanism called `pip`.
 On RHEL8/CentOS8, `python3-pip` package provides the installer.
 ```
-$ sodo dnf install python3-pip
+$ sudo dnf install python3-pip
 ```
 Then, install the latest `mkdocs` package using `pip3`.
 ```
