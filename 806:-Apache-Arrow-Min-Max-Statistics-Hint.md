@@ -12,11 +12,11 @@ This min/max statistics are embedded in Apache Arrow files using `custrom_metada
 This min/max statistics are embedded in using `custom_metadata[]` attribute of Arrow::Field structure.
 As literal, it allows to have custom key-value pairs for each Arrow::Field.
 
-We use `min_values` and `max_values` for the name of `custom_metadata[]` keys, and its values are comma separated integer values that reflects the binary form of the Field. Its length shall be identical with number of record-batches, so every element represents tha min/max value for each record batch.
+We use `min_values` and `max_values` as name of the `custom_metadata[]` keys, and its values are comma separated integer values that reflects the binary form of the relevant Field. Even if Field is not Integer (like Floating-Point), we use integer representation because it makes no sense to have human-readable form here.
 
 ![Metadata Internal Layout](images/806_arrow_stats_metadata.png)
 
-This mechanism is fully legal to Apache Arrow file format. Even if we generate an Apache Arrow file with min/max statistics, PyArrow can successfully read the file then print the `custom_metadata[]`.
+This data representation is fully legal to Apache Arrow file format. Even if we generate an Apache Arrow file with min/max statistics, PyArrow can successfully read the file than print the `custom_metadata[]` as a part of schema definition. It simply ignores the min/max statistics on data processing.
 ```
 $ python3
 Python 3.6.8 (default, Aug 24 2020, 17:57:11)
@@ -53,7 +53,7 @@ sql_command: 'SELECT * FROM lineorder_sort'
 
 Right now, only `pg2arrow` supports to embed the min/max statistics.
 
-## by pg2arrow
+## By pg2arrow
 
 The `--stat` option of `pg2arrow` enables the min/max statistics on the specified column.
 
@@ -73,30 +73,34 @@ RecordBatch[8]: offset=2147498280 length=268437080 (meta=920, body=268436160) ni
 RecordBatch[9]: offset=2415935360 length=55668888 (meta=920, body=55667968) nitems=270231
 ```
 
-This table is preliminary sorted by `lo_orderdate`, so rows in a particular record batch tends to have close values for each.
+The source table is preliminary sorted by `lo_orderdate`, so the database system returns rows from older to newer ones.
+In the results, rows in a particular record batch tend to have close values for each.
 
+Below is the raw dump of the generated Apache Arrow file.
 ```
 $ pg2arrow --dump /dev/shm/flineorder_sort.arrow
 [Footer]
-{Footer: version=V4, schema={Schema: endianness=little, fields=[{Field: name="lo_orderkey", nullable=true, type={Decimal: precision=30, scale=8}, children=[], custom_metadata=[]}, {Field: name="lo_linenumber", nullable=true, type={Int32}, children=[], custom_metadata=[]}, {Field: name="lo_custkey", nullable=true, type={Decimal: precision=30, scale=8}, children=[], custom_metadata=[]}, {Field: name="lo_partkey", nullable=true, type={Int32}, children=[], custom_metadata=[]}, {Field: name="lo_suppkey", nullable=true, type={Decimal: precision=30, scale=8}, children=[], custom_metadata=[]}, {Field: name="lo_orderdate", nullable=true, type={Int32}, children=[], custom_metadata=[{KeyValue: key="min_values" value="19920101,19920919,19930608,19940223,19941111,19950730,19960417,19970103,19970922,19980609"}, {KeyValue: key="max_values" value="19920919,19930608,19940223,19941111,19950730,19960417,19970103,19970922,19980609,19980802"}]}, {Field: name="lo_orderpriority", nullable=true, type={FixedSizeBinary: byteWidth=15}, children=[], custom_metadata=[]}, {Field: name="lo_shippriority", nullable=true, type={FixedSizeBinary: byteWidth=1}, children=[], custom_metadata=[]}, {Field: name="lo_quantity", nullable=true, type={Decimal: precision=30, scale=8}, children=[], custom_metadata=[]}, {Field: name="lo_extendedprice", nullable=true, type={Decimal: precision=30, scale=8}, children=[], custom_metadata=[]}, {Field: name="lo_ordertotalprice", nullable=true, type={Decimal: precision=30, scale=8}, children=[], custom_metadat
+{Footer: version=V4, schema={Schema: endianness=little, fields=[
+ {Field: name="lo_orderkey", nullable=true, type={Decimal: precision=30, scale=8}, children=[], custom_metadata=[]},
+ {Field: name="lo_linenumber", nullable=true, type={Int32}, children=[], custom_metadata=[]},
+ {Field: name="lo_custkey", nullable=true, type={Decimal: precision=30, scale=8}, children=[], custom_metadata=[]},
+ {Field: name="lo_partkey", nullable=true, type={Int32}, children=[], custom_metadata=[]},
+ {Field: name="lo_suppkey", nullable=true, type={Decimal: precision=30, scale=8}, children=[], custom_metadata=[]},
+ {Field: name="lo_orderdate", nullable=true, type={Int32}, children=[], custom_metadata=[
+   {KeyValue: key="min_values" value="19920101,19920919,19930608,19940223,19941111,19950730,19960417,19970103,19970922,19980609"},
+   {KeyValue: key="max_values" value="19920919,19930608,19940223,19941111,19950730,19960417,19970103,19970922,19980609,19980802"}]},
+ {Field: name="lo_orderpriority", nullable=true, type={FixedSizeBinary: byteWidth=15}, children=[], custom_metadata=[]},
+      :
+    <snip>
 ```
 
+You can find out only `lo_orderdate` has `min_values` and `max_values` attributes.
+Their first element introduces the min-/max-value of the first record-batch (`min: 19920101` and `max: 19920919`), and the second one also introduces the min-/max-value of the second record-batch. 
 
-
-
-
-
-
+You can specify multiple columns in `--stat` option as a comma separated name list.
+However, we recommend to choose the target column carefully, because the min/max statistics grows up the metadata size then leads slow down of metadata parsing. 
 
 # How Arrow_Fdw performs with the statistics hints
-
-
-
-
-This note introduces the benefit of  hint for time-series data-set, and how to embed and leverage the statistics hint.
-
-
-
 
 
 ![Amount of I/O](images/806_arrow_stats_iosize.png)
