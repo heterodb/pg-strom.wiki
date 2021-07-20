@@ -102,5 +102,83 @@ However, we recommend to choose the target column carefully, because the min/max
 
 # How Arrow_Fdw performs with the statistics hints
 
+See [PG-Strom Manual::Apache Arrow](http://heterodb.github.io/pg-strom/arrow_fdw/) for the information of Apache Arrow support in PG-Strom.
+
+When we scan on a foreign-table by Arrow_Fdw on behalf of the Apache Arrow files with the min/max statistics, it fetches the `min_values` and `max_values` attributes if any (and cached in the binary form), then it also checks WHERE-clause whether it fits the min/max statistics hints.
+
+For example, if WHERE-clause contains `lo_orderdate BETWEEN 19940101 AND 19940630`, no rows shall survive from a record-batch with max-value less than `19940101`, or a record-batch with min-value larger than `19940630`. So, Arrow_Fdw checks the statistics hint when it fetches record-batches for each, and simply skipps junk ones.
+
+The `EXPLAIN ANALYZE` result below shows how min/max statistis hints works.
+```
+postgres=# EXPLAIN ANALYZE
+           SELECT count(*) FROM flineorder_sort
+            WHERE lo_orderpriority = '2-HIGH'
+              AND lo_orderdate BETWEEN 19940101 AND 19940630;
+
+                                                                 QUERY PLAN
+------------------------------------------------------------------------------------------
+ Aggregate  (cost=33143.09..33143.10 rows=1 width=8) (actual time=115.591..115.593 rows=1loops=1)
+   ->  Custom Scan (GpuPreAgg) on flineorder_sort  (cost=33139.52..33142.07 rows=204 width=8) (actual time=115.580..115.585 rows=1 loops=1)
+         Reduction: NoGroup
+         Outer Scan: flineorder_sort  (cost=4000.00..33139.42 rows=300 width=0) (actual time=10.682..21.555 rows=2606170 loops=1)
+         Outer Scan Filter: ((lo_orderdate >= 19940101) AND (lo_orderdate <= 19940630) AND (lo_orderpriority = '2-HIGH'::bpchar))
+         Rows Removed by Outer Scan Filter: 2425885
+         referenced: lo_orderdate, lo_orderpriority
+         Stats-Hint: (lo_orderdate >= 19940101), (lo_orderdate <= 19940630)  [loaded: 2, skipped: 8]
+         files0: /dev/shm/flineorder_sort.arrow (read: 217.52MB, size: 2357.11MB)
+ Planning Time: 0.210 ms
+ Execution Time: 153.508 ms
+(11 rows)
+
+postgres=# SELECT count(*) FROM flineorder_sort
+            WHERE lo_orderpriority = '2-HIGH'
+              AND lo_orderdate BETWEEN 19940101 AND 19940630;
+ count
+--------
+ 180285
+(1 row)
+```
+The Stats-Hint line shows Arrow_Fdw could utilize the statistics by the WHERE-clause: `(lo_orderdate >= 19940101), (lo_orderdate <= 19940630)`, then its fetches 2 record-batches that may contain any valid rows, but skipped 8 record-batches.
+After thatm the Outer Scan Filter of GpuPreAgg removed 2425885 rows come from the two record batches.
+
+We can disable the min/max statistis hint using `arrow_fdw.stats_hint_enabled` options.
+
+It shows the query execution plan without min/max statistis hints.
+```
+postgres=# SET arrow_fdw.stats_hint_enabled = off;
+SET
+postgres=# EXPLAIN ANALYZE
+           SELECT count(*) FROM flineorder_sort
+            WHERE lo_orderpriority = '2-HIGH'
+              AND lo_orderdate BETWEEN 19940101 AND 19940630;
+
+                                                                 QUERY PLAN
+------------------------------------------------------------------------------------------
+ Aggregate  (cost=33143.09..33143.10 rows=1 width=8) (actual time=185.985..185.986 rows=1 loops=1)
+   ->  Custom Scan (GpuPreAgg) on flineorder_sort  (cost=33139.52..33142.07 rows=204 width=8) (actual time=185.974..185.979 rows=1 loops=1)
+         Reduction: NoGroup
+         Outer Scan: flineorder_sort  (cost=4000.00..33139.42 rows=300 width=0) (actual time=10.626..100.734 rows=11997996 loops=1)
+         Outer Scan Filter: ((lo_orderdate >= 19940101) AND (lo_orderdate <= 19940630) AND (lo_orderpriority = '2-HIGH'::bpchar))
+         Rows Removed by Outer Scan Filter: 11817711
+         referenced: lo_orderdate, lo_orderpriority
+         files0: /dev/shm/flineorder_sort.arrow (read: 217.52MB, size: 2357.11MB)
+ Planning Time: 0.186 ms
+ Execution Time: 231.942 ms
+(10 rows)
+
+postgres=# SELECT count(*) FROM flineorder_sort
+            WHERE lo_orderpriority = '2-HIGH'
+              AND lo_orderdate BETWEEN 19940101 AND 19940630;
+ count
+--------
+ 180285
+(1 row)
+```
+Even though the final result is identical, GpuPreAgg does not show the Stats-Hint line, and increase the rows removed by outer scan filter: 11,817,711 from 2,425,885 when the min/max statistics is enabled. It means Arrow_Fdw loaded junk record-batches, transferred to GPU, then removed all the rows.
 
 ![Amount of I/O](images/806_arrow_stats_iosize.png)
+
+Apache Arrow is column-oriented structured data format, so we can optimize amount of data transfer rather than the row-data like PostgreSQL Heap-tables.
+In addition, the min/max statistics allows to reduce vertical scale of data transfer, if range of the table scan is enough predictible.
+
+Typically, we expect this feature is valuable for time-series log-data processing that focus on a particular time range.
