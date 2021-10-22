@@ -6,7 +6,7 @@ NOTE: Please don't use `geos-devel`, `gdal` and `gdal-devel` distributed via the
 -- if not installed yet
 # dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 -- if not installed yet
-# https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-x86_64/pgdg-redhat-repo-latest.noarch.rpm
+# dnf install https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-x86_64/pgdg-redhat-repo-latest.noarch.rpm
 
 # dnf install proj-devel
 # dnf install geos38-devel
