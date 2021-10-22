@@ -6,9 +6,13 @@
 # dnf install libxml2-devel
 # dnf install protobuf-c-devel
 # dnf install poppler
+
+-- For CentOS
 # dnf install gdal gdal-devel --enablerepo='powertools'
 
-(*) Note that poppler in CentOS8-Stream is too latest, thus we had to download the packages from CentOS 8 repository manually.
+-- For RHEL8
+# subscription-manager repos --enable codeready-builder-for-rhel-8-x86_64-rpms
+# dnf install gdal gdal-devel
 
 $ git checkout https://github.com/postgis/postgis
 $ cd postgis
@@ -18,5 +22,3 @@ $ ./configure --with-pgconfig=/usr/local/pgsql-12/bin/pg_config
 $ make -j 8
 $ make install
 ```
-
-
