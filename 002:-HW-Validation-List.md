@@ -25,6 +25,27 @@ But we don't have test and environment for reproduction on these devices. Please
 
 This section shows a list of complete systems which we have validated.
 
+## [SuperServer AS-2014CS-TR](https://www.supermicro.com/ja/Aplus/system/2U/2014/AS-2014CS-TR.cfm)
+
+**Component List:**
+
+|Type|Parts Name|# of items|Memo|
+|:--:|:--------:|:--------:|:---|
+|Chassis|AS-2014CS-TR|1|2U Rack Server|
+|CPU|AMD EPYC 7402P(24C, 2.8GHz)|1||
+|RAM|DDR4-3200 16GB DIMM(ECC)|8|128GB in total|
+|GPU|NVIDIA A100 (PCI-E; 40GB)|1||
+|SSD|Intel D7-P5510 (U.2; 3.84TB)|4||
+|N/W|AIOM 2-port 10GBase-T|2||
+
+- **Installation Note**
+    - `NVIDIA A100` GPU is installed on the rear slot-1
+    - Internal NVME-slots are used for `D7-P5510` SSD drives
+- **Provider Info**
+    - HeteroDB,Inc
+    - Location: Tokyo/Japan
+    - Contact: contact@heterodb.com
+
 ## [SuperServer SYS-4029GP-TRT](https://www.supermicro.com/en/products/system/4U/4029/SYS-4029GP-TRT.cfm)
 
 **Component List:**
@@ -72,15 +93,14 @@ This section shows a list of complete systems which we have validated.
 ## General Requirement
 
 - **Operating System**
-    - Red Hat Enterprise Server 7.4 or later (x86_64)
-    - CentOS 7.4 or later (x86_64)
+    - Red Hat Enterprise Server 8.3 or later (x86_64)
+    - CentOS 8.3 or later (x86_64)
 - **CUDA Toolkit**
-    - NVIDIA CUDA Toolkit 10.1
+    - NVIDIA CUDA Toolkit 11.5
 - **PostgreSQL**
-    - PostgreSQL v9.6.x
-    - PostgreSQL v10.x
     - PostgreSQL v11.x
     - PostgreSQL v12.x
+    - PostgreSQL v13.x
 
 # FYI: NVMe-SSD models which we had run
 
@@ -88,6 +108,7 @@ This section shows a list of NVMe-SSD systems which we have tested in the past.
 
 |Vendor|Model|Form|Capacity|SeqRead [MB/s]|PCIe Spec|Memo|
 |:-------:|:-----------|:---:|:-----|:-------:|:-----------|:---|
+|Intel    |D7-P5510    |U.2  |3.84TB|6500MB/s |PCIe 4.0 x4 ||
 |Intel    |DC P4510    |U.2  |1.0TB |2850MB/s |PCIe 3.0 x4 ||
 |Intel    |DC P4511    |M.2  |1.0TB |1950MB/s |PCIe 3.0 x4 |using carrier board|
 |Intel    |DC P4600    |HHHL |2.0TB |3200MB/s |PCIe 3.0 x4 ||
