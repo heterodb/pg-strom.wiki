@@ -1,6 +1,6 @@
 # What is Pcap2Arrow
 
-`Pcap2Arrow` is a standalone command-line took that captures network packets from a network interface (or read preliminary captured PCAP files) and convert them into [Apache Arrow](https://arrow.apache.org/) files on the fly.
+`Pcap2Arrow` is a standalone command-line tool that captures network packets from a network interface (or read preliminary captured PCAP files) and convert them into [Apache Arrow](https://arrow.apache.org/) files on the fly.
 
 Apache Arrow is a column-oriented data format designed for analytics workloads, supported by various data analytics tools like: Python (PyArrow), PG-Strom (Arrow_Fdw), and so on...
 
