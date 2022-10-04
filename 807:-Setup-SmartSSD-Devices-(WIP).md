@@ -4,10 +4,11 @@
 
 ```
 $ sudo firewall-cmd --zone=public --query-masquerade
+$ sudo firewall-cmd --zone=public --add-masquerade
 ```
 
-## Setup GFS2 Filesystem
+## Setup NFS Volume
 
 ```
-$ sudo apt install gfs2-utils
+$ sudo apt install nfs-common nfs-kernel-server
 ```
