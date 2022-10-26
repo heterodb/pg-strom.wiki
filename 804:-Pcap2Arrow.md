@@ -35,7 +35,7 @@ $ sudo make -C pcap2arrow install
 # Usage
 
 ```
-$ pcap2arrow -h
+$ ./pcap2arrow -h
 usage: pcap2arrow [OPTIONS] [<pcap files>...]
 
 OPTIONS:
@@ -43,7 +43,8 @@ OPTIONS:
        specifies a network device to capture packet.
      --num-queues=N_QUEUE : num of PF-RING queues.
   -o|--output=<output file; with format>
-       filename format can contains:         %i : interface name
+       filename format can contains:
+         %i : interface name
          %Y : year in 4-digits
          %y : year in 2-digits
          %m : month in 2-digits
@@ -54,7 +55,7 @@ OPTIONS:
          %q : sequence number for each output files
        default is '/tmp/pcap_%i_%y%m%d_%H%M%S.arrow'
   -f|--force : overwrite file, even if exists
-     --only-headers: disables capture of payload
+     --no-payload: disables capture of payload
      --parallel-write=N_FILES
        opens multiple output files simultaneously (default: 1)
      --chunk-size=SIZE : size of record batch (default: 128MB)
@@ -67,6 +68,9 @@ OPTIONS:
        (default: 'tcp4,udp4,icmp4')
      --composite-options:
         write out IPv4,IPv6 and TCP options as an array of composite values
+     --interface-id
+        enables the field to embed interface-id attribute, if source is
+        PCAP-NG files. Elsewhere, NULL shall be assigned here.
   -r|--rule=RULE : packet filtering rules
        (default: none; valid only capturing mode)
   -s|--stat=INTERVAL
@@ -189,6 +193,12 @@ The sub-fields in TPv6 options is designed like as a single-linked list. The fix
 * [Mobility](https://tools.ietf.org/html/rfc3775#section-6.1) (type=135)
 * [Host Identity Protocol](https://tools.ietf.org/html/rfc7401#section-5.1) (type=139)
 * [Shim6 Protocol](https://tools.ietf.org/html/rfc5533#section-5) (type=140)
+
+### Fields if `--interface-id` option was supplied
+
+|Field Name  |Data Type|Memo|
+|:-----------|:--------|:---|
+|interface_id|Uint32   |network interface identifier embedded in the interface description block (IDB) of PCAP-NG files. Elsewhere, NULL shall be assigned.|
 
 # Example
 
