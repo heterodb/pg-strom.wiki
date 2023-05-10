@@ -21,7 +21,7 @@ $ git checkout --track origin/stable-3.1
 $ ./autogen.sh
 $ ./configure --with-pgconfig=/usr/local/pgsql-13/bin/pg_config \
               --with-geosconfig=/usr/geos38/bin/geos-config \
-              --with-gdalconfig=/usr/gdal30/bin/gdal-config
+              --with-gdalconfig=/usr/gdal35/bin/gdal-config
 $ make -j 8
 $ make install
 ```
