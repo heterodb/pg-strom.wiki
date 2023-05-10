@@ -13,7 +13,7 @@ NOTE: Please don't use `geos-devel`, `gdal` and `gdal-devel` distributed via the
 # dnf install libxml2-devel
 # dnf install protobuf-c-devel
 # dnf install poppler
-# dnf install gdal30 gdal30-devel
+# dnf install gdal35 gdal35-devel
 
 $ git checkout https://github.com/postgis/postgis
 $ cd postgis
