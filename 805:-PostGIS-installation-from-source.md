@@ -9,19 +9,19 @@ NOTE: Please don't use `geos-devel`, `gdal` and `gdal-devel` distributed via the
 # dnf install https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-x86_64/pgdg-redhat-repo-latest.noarch.rpm
 
 # dnf install proj-devel
-# dnf install geos38-devel
+# dnf install geos312-devel
 # dnf install libxml2-devel
 # dnf install protobuf-c-devel
 # dnf install poppler
-# dnf install gdal35 gdal35-devel
+# dnf install gdal38 gdal38-devel
 
 $ git checkout https://github.com/postgis/postgis
 $ cd postgis
-$ git checkout --track origin/stable-3.1
+$ git checkout --track origin/stable-3.4
 $ ./autogen.sh
-$ ./configure --with-pgconfig=/usr/local/pgsql-13/bin/pg_config \
-              --with-geosconfig=/usr/geos38/bin/geos-config \
-              --with-gdalconfig=/usr/gdal35/bin/gdal-config
-$ make -j 8
-$ make install
+$ ./configure --with-pgconfig=/usr/local/pgsql-15/bin/pg_config \
+              --with-geosconfig=/usr/geos312/bin/geos-config \
+              --with-gdalconfig=/usr/gdal38/bin/gdal-config
+$ make -j 12
+$ sudo make install
 ```
