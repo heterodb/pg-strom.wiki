@@ -20,6 +20,7 @@ Run the script to create tables
 ```
 
 Build `dbgen-tpch` which is based on `v3.0.1`.
+Just run `make`.
 ```
 % make
 (echo "const char *static_dists_dss =";         \
