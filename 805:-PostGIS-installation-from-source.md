@@ -14,12 +14,13 @@ NOTE: Please don't use `geos-devel`, `gdal` and `gdal-devel` distributed via the
 # dnf install protobuf-c-devel
 # dnf install poppler
 # dnf install gdal38 gdal38-devel
+# dnf install SFCGAL
 
 $ git checkout https://github.com/postgis/postgis
 $ cd postgis
 $ git checkout --track origin/stable-3.4
 $ ./autogen.sh
-$ ./configure --with-pgconfig=/usr/local/pgsql-15/bin/pg_config \
+$ ./configure --with-pgconfig=/usr/local/pgsql-16/bin/pg_config \
               --with-geosconfig=/usr/geos312/bin/geos-config \
               --with-gdalconfig=/usr/gdal38/bin/gdal-config
 $ make -j 12
