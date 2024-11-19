@@ -14,6 +14,7 @@ NOTE: Please don't use `geos-devel`, `gdal` and `gdal-devel` distributed via the
 # dnf install protobuf-c-devel
 # dnf install poppler
 # dnf install gdal38 gdal38-devel
+# dnf install libarrow libarrow-devel
 # dnf install SFCGAL SFCGAL-devel
 
 $ git checkout https://github.com/postgis/postgis
