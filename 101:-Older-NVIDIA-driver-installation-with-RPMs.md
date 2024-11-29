@@ -3,7 +3,7 @@
 This note introduces the way to install older NVIDIA drivers using RPM packages.
 [The official archive of CUDA Toolkit download page](https://developer.nvidia.com/cuda-toolkit-archive) introduces users step-by-step command lines to download and install the older CUDA Toolkit (userspace), but the driver installation command intends to install the latest version regardless of the CUDA Toolkit version. It often makes troubles to use GPU devices by the wrong combination of CUDA Toolkit and NVIDIA driver.
 
-# Related Information
+# Background Information
 
 ## CUDA Compatiblity Guide
 
