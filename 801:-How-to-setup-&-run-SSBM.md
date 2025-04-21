@@ -73,16 +73,16 @@ CREATE TABLE lineorder_p1 PARTITION OF lineorder FOR VALUES WITH (MODULUS 2, REM
 
 ## Load SSBM data
 
-You can also find out `utils/dbgen-ssbm` command at the PG-Strom source directory.
+You can find the SSBM data generator at test/ssbm/dbgen-ssbm in the PG‑Strom source tree.
 This version of dbgen command is a bit extended to generate data into stdout.
 So, you can load SSBM data using `COPY ... PROGRAM` command without any temporary files.
 
 ```
-=# \copy customer FROM PROGRAM './utils/dbgen-ssbm -Tc -X -s 401' DELIMITER '|';
-=# \copy date1 FROM PROGRAM './utils/dbgen-ssbm -Td -X -s 401' DELIMITER '|';
-=# \copy part FROM PROGRAM './utils/dbgen-ssbm -Tp -X -s 401' DELIMITER '|';
-=# \copy supplier FROM PROGRAM './utils/dbgen-ssbm -Ts -X -s 401' DELIMITER '|';
-=# \copy lineorder FROM PROGRAM './utils/dbgen-ssbm -Tl -X -s 401' DELIMITER '|';
+=# \copy customer  FROM PROGRAM './test/ssbm/dbgen-ssbm -Tc -X -s 401' DELIMITER '|';
+=# \copy date1     FROM PROGRAM './test/ssbm/dbgen-ssbm -Td -X -s 401' DELIMITER '|';
+=# \copy part      FROM PROGRAM './test/ssbm/dbgen-ssbm -Tp -X -s 401' DELIMITER '|';
+=# \copy supplier  FROM PROGRAM './test/ssbm/dbgen-ssbm -Ts -X -s 401' DELIMITER '|';
+=# \copy lineorder FROM PROGRAM './test/ssbm/dbgen-ssbm -Tl -X -s 401' DELIMITER '|';
 ```
 Note that this example uses `\copy` command of `psql`, so argument of the `PROGRAM` clause is from standpoint of the client. Its command path is from the current working directory.
 Also note that this example specifies the scale-factor = 401. It means the database size is about 353GB.
