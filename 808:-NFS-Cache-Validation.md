@@ -45,12 +45,13 @@ vi /etc/cachefilesd.conf
 
 Configuration
 
-````
+```
 ## Specify the directory created in ## 3.
 dir /var/cache/fscache
 ## Specify cache tag 
 tag mycache 
 ```
+
 
 ### 6. start/enable cachefilesd
 
@@ -58,6 +59,7 @@ tag mycache
 sudo systemctl enable cachefilesd 
 sudo systemctl start cachefilesd 
 ```
+
 
 ### 7. Mount the NFS server.
 
@@ -74,9 +76,9 @@ Star Schema Benchmark lineorder tables were output to an Apache Arrow file, plac
 FS Cache enabled, and referenced by Arrow Fdw to measure the time required to run Star Schema Benchmark. The time required to run all of the Star Schema Benchmark was measured.
 
 Data generation 
-``bash 
+```bash 
 . /dbgen -s 400 -Ta 
-````
+```
 
 Arrow Fdw setup 
 ``` 
