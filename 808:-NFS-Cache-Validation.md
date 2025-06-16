@@ -18,7 +18,7 @@ lsmod | grep -E 'fscache|cachefiles'
 
 ### 2. Install required packages.
 
-Install required packages ```bash 
+```bash 
 sudo dnf install -y cachefilesd 
 ``` 
 
