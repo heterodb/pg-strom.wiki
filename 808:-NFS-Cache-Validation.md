@@ -28,7 +28,7 @@ sudo dnf install -y cachefilesd
 mkdir /var/cache/fscache 
 ```
 
-### Disable SELinux
+### 4. Disable SELinux
 
 The SELinux default configuration prevents from saving the cache.
 You should change the SELinux configuration, but we omit it in this explanation.
